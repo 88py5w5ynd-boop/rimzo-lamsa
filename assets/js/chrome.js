@@ -22,6 +22,7 @@
 
   function openCart() {
     if (!drawer) return;
+    renderCart();
     drawer.classList.add('is-open');
     drawer.setAttribute('aria-hidden', 'false');
     overlay.classList.add('is-open');
