@@ -5,6 +5,7 @@
 
   var CATALOG_KEY = 'lamsa.catalog.v1';
   var CART_KEY = 'lamsa.cart.v1';
+  var GIFT_KEY = 'lamsa.gift.v1';
 
   var DEFAULT_CATALOG = {
     version: 1,
@@ -148,6 +149,12 @@
   function removeFromCart(id) { setCart(getCart().filter(function (l) { return l.id !== id; })); }
   function clearCart() { setCart([]); }
 
+  function getGift() {
+    try { var raw = localStorage.getItem(GIFT_KEY); return raw ? JSON.parse(raw) : {}; }
+    catch (e) { return {}; }
+  }
+  function setGift(g) { localStorage.setItem(GIFT_KEY, JSON.stringify(g || {})); }
+
   function cartLines(c) {
     c = c || getCatalog();
     return getCart().map(function (l) {
@@ -174,10 +181,17 @@
       var free = l.free ? ' (+' + l.free + ' هدية)' : '';
       return '• ' + l.p.name + ' × ' + l.qty + free + ' — ' + money(l.total);
     });
+    var g = getGift();
+    var giftLines = [];
+    if (g.occasion) giftLines.push('المناسبة: ' + g.occasion);
+    if (g.message) giftLines.push('رسالة الكارت: ' + g.message);
+    if (g.sender) giftLines.push('الكارت من: ' + g.sender);
+    if (g.date) giftLines.push('تاريخ التسليم: ' + g.date + (g.slot ? ' — ' + g.slot : ''));
     var msg = 'مرحبًا ' + c.settings.shopName + ' 👋\nعايز أطلب:\n' + rows.join('\n') +
       '\n\nالإجمالي: ' + money(t.subtotal) +
       (t.saved > 0 ? '\n(وفّرت ' + money(t.saved) + ')' : '') +
-      '\n\nالاسم: \nالعنوان في ' + c.settings.city + ': \nميعاد التوصيل المناسب: ';
+      (giftLines.length ? '\n\n— تفاصيل الهدية —\n' + giftLines.join('\n') : '') +
+      '\n\nالاسم: \nالعنوان في ' + c.settings.city + ': ';
     return msg;
   }
   function waLink(text, c) {
@@ -207,6 +221,7 @@
     money: money, esc: esc, hash: hash, cardHTML: cardHTML,
     getCart: getCart, setCart: setCart, addToCart: addToCart, setQty: setQty,
     removeFromCart: removeFromCart, clearCart: clearCart,
-    cartLines: cartLines, cartTotals: cartTotals, orderMessage: orderMessage, waLink: waLink
+    cartLines: cartLines, cartTotals: cartTotals, orderMessage: orderMessage, waLink: waLink,
+    getGift: getGift, setGift: setGift
   };
 })(window);

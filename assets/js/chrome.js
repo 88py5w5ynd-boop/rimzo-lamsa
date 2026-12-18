@@ -68,7 +68,24 @@
       '</div>';
     }).join('');
 
+    var g = L.getGift();
+    var today = new Date().toISOString().slice(0, 10);
+    var occ = ['عيد ميلاد', 'زفاف أو خطوبة', 'مولود جديد', 'تهنئة ونجاح', 'شكر واعتذار', 'بدون مناسبة'];
     foot.innerHTML =
+      '<details class="giftBox"' + (g.message || g.date || g.occasion ? ' open' : '') + '>' +
+        '<summary>تفاصيل الهدية <span class="small">(اختياري)</span></summary>' +
+        '<div class="giftGrid">' +
+          '<label>المناسبة<select id="gOcc">' + occ.map(function (o) {
+            return '<option' + (g.occasion === o ? ' selected' : '') + '>' + o + '</option>';
+          }).join('') + '</select></label>' +
+          '<label>الكارت من<input id="gFrom" type="text" maxlength="40" placeholder="اسمك" value="' + L.esc(g.sender || '') + '"></label>' +
+          '<label class="gFull">رسالة الكارت<textarea id="gMsg" maxlength="220" placeholder="اكتب اللي عايز يتكتب على الكارت بإيدينا">' + L.esc(g.message || '') + '</textarea></label>' +
+          '<label>تاريخ التسليم<input id="gDate" type="date" min="' + today + '" value="' + L.esc(g.date || '') + '"></label>' +
+          '<label>وقت التسليم<select id="gSlot">' + ['الصبح (10 – 2)', 'بعد الضهر (2 – 6)', 'بالليل (6 – 10)'].map(function (o) {
+            return '<option' + (g.slot === o ? ' selected' : '') + '>' + o + '</option>';
+          }).join('') + '</select></label>' +
+        '</div>' +
+      '</details>' +
       '<div class="sumRow"><span>الإجمالي</span><span class="num">' + money(t.subtotal) + '</span></div>' +
       (t.saved > 0 ? '<div class="sumRow sumRow--save"><span>وفّرت</span><span class="num">− ' + money(t.saved) + '</span></div>' : '') +
       '<p class="note">' + L.esc(c.settings.deliveryNote) + '</p>' +
@@ -85,6 +102,21 @@
     if (t.hasAttribute('data-dec')) { var id2 = t.getAttribute('data-dec'); var l2 = L.getCart().filter(function (x) { return x.id === id2; })[0]; L.setQty(id2, (l2 ? l2.qty : 0) - 1); renderCart(); return; }
     if (t.hasAttribute('data-del')) { L.removeFromCart(t.getAttribute('data-del')); renderCart(); return; }
     if (t.hasAttribute('data-clear')) { L.clearCart(); renderCart(); toast('السلة اتفضّت'); return; }
+  });
+
+  document.addEventListener('change', function (e) {
+    var id = e.target && e.target.id;
+    if (!id || id.charAt(0) !== 'g') return;
+    var g = L.getGift();
+    if (id === 'gMsg') g.message = e.target.value.trim();
+    if (id === 'gFrom') g.sender = e.target.value.trim();
+    if (id === 'gOcc') g.occasion = e.target.value;
+    if (id === 'gDate') g.date = e.target.value;
+    if (id === 'gSlot') g.slot = e.target.value;
+    L.setGift(g);
+    var a = document.querySelector('#cartFoot a.btn--wa');
+    if (a) a.href = L.waLink(L.orderMessage(L.getCatalog()), L.getCatalog());
+    if (window.lamsaToast) window.lamsaToast('تفاصيل الهدية اتحفظت');
   });
 
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCart(); });

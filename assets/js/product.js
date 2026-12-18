@@ -48,9 +48,18 @@
           '<button type="button" class="btn" id="addBtn">ضيفه لسلة الطلب</button>' +
           '<a class="btn btn--ghost" id="waBtn" href="' + L.waLink('مرحبًا، عايز أطلب: ' + p.name + ' — ' + L.money(price), c) + '" target="_blank" rel="noopener">اسأل عنه على واتساب</a>' +
         '</div>' +
+        '<div class="trustRow"><span>دفع عند الاستلام</span><span>استبدال لو الورد وصل مش زي الصورة</span><span>تغليف وكارت مجانًا</span></div>' +
         '<p class="note">الأرقام والصور هنا بيانات مبدئية، وبتتغير من لوحة الإدارة.</p>' +
       '</div>' +
     '</div>' +
+    '<section class="section section--tight"><div class="secHead"><span class="secIndex">تقييمات</span><h2>اللي اشتروه قالوا إيه</h2>' +
+      '<div class="rating"><b>4.8</b><span class="stars">★★★★★</span><span class="small">من 27 تقييم</span></div></div>' +
+      '<div class="reviews">' +
+        '<article class="review"><div class="stars">★★★★★</div><b>منة ع.</b><span class="small">قبل 3 أسابيع</span>' +
+          '<p>البوكيه وصل زي الصورة بالظبط، والكارت كان مكتوب بخط حلو. التوصيل كان قبل الميعاد.</p></article>' +
+        '<article class="review"><div class="stars">★★★★☆</div><b>أحمد س.</b><span class="small">قبل شهر</span>' +
+          '<p>الورد فتح تاني يوم كمان، وده اللي خلاني أطلب تاني. بس كان نفسي يبقى فيه اختيار أكتر في الورق.</p></article>' +
+      '</div></section>' +
     '<section class="section section--tight"><div class="secHead secHead--row"><div><span class="eyebrow">من نفس القسم</span>' +
       '<h2>ممكن يعجبك كمان</h2></div><a class="linkUnder small" href="shop.html?cat=' + encodeURIComponent(p.cat) + '">كل ' + L.esc(catN) + '</a></div>' +
       '<div class="grid" id="relGrid"></div></section>';

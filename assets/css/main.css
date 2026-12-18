@@ -457,3 +457,25 @@ ul,ol{margin:0;padding:0;list-style:none}
   .cartBtn{grid-column:3;grid-row:1}
   .brand{grid-column:1;grid-row:1}
 }
+
+/* ---------- gift details in cart ---------- */
+.giftBox{border:1px solid var(--line);border-radius:var(--r);background:var(--paper);padding:10px 12px;margin-bottom:4px}
+.giftBox summary{cursor:pointer;font-size:.86rem;color:var(--ink);font-weight:500}
+.giftGrid{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-top:10px}
+.giftGrid label{display:flex;flex-direction:column;gap:4px;font-size:.72rem;color:var(--muted)}
+.giftGrid .gFull{grid-column:1/-1}
+.giftGrid input,.giftGrid select,.giftGrid textarea{
+  width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:var(--r);background:#FFFDF8;font-size:.84rem;
+}
+.giftGrid textarea{min-height:64px;resize:vertical}
+.trustRow{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.76rem;color:var(--ink-soft)}
+.trustRow span{display:inline-flex;align-items:center;gap:6px}
+.trustRow span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--brass)}
+.rating{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:.9rem}
+.rating b{font-family:var(--serif);font-size:1.4rem}
+.stars{color:var(--brass);letter-spacing:2px}
+.reviews{display:grid;gap:12px}
+.review{border:1px solid var(--line);border-radius:var(--r);padding:14px;background:var(--paper);display:grid;gap:4px}
+.review b{font-size:.92rem}
+.review p{font-size:.88rem;color:var(--ink-soft)}
+@media (min-width:620px){.reviews{grid-template-columns:1fr 1fr}}
