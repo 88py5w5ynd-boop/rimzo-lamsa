@@ -49,5 +49,6 @@
       render(id);
     });
   }
+  window.addEventListener('popstate', function () { render(param()); });
   render(param());
 })();

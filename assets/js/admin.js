@@ -272,8 +272,7 @@
       sel.innerHTML = L.categories(c).map(function (cat) {
         return '<option value="' + L.esc(cat.id) + '">' + L.esc(cat.name) + '</option>';
       }).join('');
-      $('oPercent').disabled = true;
-      $('oPercent').value = '';
+      $('oPercent').disabled = false;
     } else {
       sel.innerHTML = L.products(c).map(function (p) {
         return '<option value="' + L.esc(p.id) + '">' + L.esc(p.name) + '</option>';
