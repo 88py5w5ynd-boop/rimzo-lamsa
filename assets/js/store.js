@@ -79,6 +79,7 @@
   function getCatalog() {
     try {
       var raw = localStorage.getItem(CATALOG_KEY);
+      if (raw) raw = raw.replace(/assets\/products\/([\w-]+)\.jpg/g, 'assets/products/$1.webp');
       if (!raw) return clone(DEFAULT_CATALOG);
       var c = JSON.parse(raw);
       if (!c || !Array.isArray(c.products) || !Array.isArray(c.categories)) return clone(DEFAULT_CATALOG);
