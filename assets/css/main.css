@@ -479,3 +479,12 @@ ul,ol{margin:0;padding:0;list-style:none}
 .review b{font-size:.92rem}
 .review p{font-size:.88rem;color:var(--ink-soft)}
 @media (min-width:620px){.reviews{grid-template-columns:1fr 1fr}}
+
+/* ---------- تمريرة دفء: صور أكبر وحدود أنعم ---------- */
+.card{border:0;box-shadow:0 16px 36px -30px rgba(31,40,32,.55);border-radius:8px;overflow:hidden}
+.cardMedia{aspect-ratio:4/5;background:var(--paper-2)}
+.cardMedia img{width:100%;height:100%;object-fit:cover;display:block}
+.cardBody{padding:12px 14px 14px}
+.btn{border-radius:6px}
+.pdMedia{border-radius:8px;overflow:hidden;background:var(--paper-2)}
+.pdMedia img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}

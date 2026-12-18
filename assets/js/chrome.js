@@ -71,14 +71,23 @@
     var g = L.getGift();
     var today = new Date().toISOString().slice(0, 10);
     var occ = ['عيد ميلاد', 'زفاف أو خطوبة', 'مولود جديد', 'تهنئة ونجاح', 'شكر واعتذار', 'بدون مناسبة'];
+    var zoneOpts = '<option value="">اختار المحافظة</option>' + L.zones(c).map(function (z) {
+      return '<option value="' + L.esc(z.id) + '"' + (g.zone === z.id ? ' selected' : '') + '>' + L.esc(z.name) + ' — ' + money(z.price) + '</option>';
+    }).join('');
     foot.innerHTML =
-      '<details class="giftBox"' + (g.message || g.date || g.occasion ? ' open' : '') + '>' +
+      '<div class="zonePick"><label>محافظة التوصيل<select id="gZone">' + zoneOpts + '</select></label>' +
+        '<span class="small">' + (t.zone
+          ? 'التوصيل لـ' + L.esc(t.zone.name) + ' (' + L.esc(t.zone.eta) + ') بيتحسب في الإجمالي.'
+          : 'اختار المحافظة عشان رسوم التوصيل تتحسب في الإجمالي وفي رسالة الواتساب.') + '</span></div>' +
+      '<details class="giftBox"' + (g.message || g.date || g.occasion || g.recipient ? ' open' : '') + '>' +
         '<summary>تفاصيل الهدية <span class="small">(اختياري)</span></summary>' +
         '<div class="giftGrid">' +
           '<label>المناسبة<select id="gOcc">' + occ.map(function (o) {
             return '<option' + (g.occasion === o ? ' selected' : '') + '>' + o + '</option>';
           }).join('') + '</select></label>' +
           '<label>الكارت من<input id="gFrom" type="text" maxlength="40" placeholder="اسمك" value="' + L.esc(g.sender || '') + '"></label>' +
+          '<label>اسم المستلم<input id="gRec" type="text" maxlength="40" placeholder="اسم اللي هتوصله" value="' + L.esc(g.recipient || '') + '"></label>' +
+          '<label>تليفون المستلم <span class="small">(اختياري)</span><input id="gRecPhone" type="tel" inputmode="tel" maxlength="20" placeholder="01xxxxxxxxx" value="' + L.esc(g.recipientPhone || '') + '"></label>' +
           '<label class="gFull">رسالة الكارت<textarea id="gMsg" maxlength="220" placeholder="اكتب اللي عايز يتكتب على الكارت بإيدينا">' + L.esc(g.message || '') + '</textarea></label>' +
           '<label>تاريخ التسليم<input id="gDate" type="date" min="' + today + '" value="' + L.esc(g.date || '') + '"></label>' +
           '<label>وقت التسليم<select id="gSlot">' + ['الصبح (10 – 2)', 'بعد الضهر (2 – 6)', 'بالليل (6 – 10)'].map(function (o) {
@@ -86,8 +95,10 @@
           }).join('') + '</select></label>' +
         '</div>' +
       '</details>' +
-      '<div class="sumRow"><span>الإجمالي</span><span class="num">' + money(t.subtotal) + '</span></div>' +
+      '<div class="sumRow"><span>الإجمالي قبل التوصيل</span><span class="num">' + money(t.subtotal) + '</span></div>' +
       (t.saved > 0 ? '<div class="sumRow sumRow--save"><span>وفّرت</span><span class="num">− ' + money(t.saved) + '</span></div>' : '') +
+      '<div class="sumRow"><span>التوصيل' + (t.zone ? ' · ' + L.esc(t.zone.name) : '') + '</span><span class="num">' + (t.zone ? money(t.shipping) : 'بيتحسب بعد اختيار المحافظة') + '</span></div>' +
+      '<div class="sumRow sumRow--total"><span>الإجمالي</span><span class="num">' + money(t.total) + '</span></div>' +
       '<p class="note">' + L.esc(c.settings.deliveryNote) + '</p>' +
       '<a class="btn btn--wa btn--block" href="' + L.waLink(L.orderMessage(c), c) + '" target="_blank" rel="noopener">إرسال الطلب على واتساب</a>' +
       '<button type="button" class="btn btn--ghost btn--sm btn--block" data-clear>تفضي السلة</button>';
@@ -110,10 +121,14 @@
     var g = L.getGift();
     if (id === 'gMsg') g.message = e.target.value.trim();
     if (id === 'gFrom') g.sender = e.target.value.trim();
+    if (id === 'gRec') g.recipient = e.target.value.trim();
+    if (id === 'gRecPhone') g.recipientPhone = e.target.value.trim();
     if (id === 'gOcc') g.occasion = e.target.value;
     if (id === 'gDate') g.date = e.target.value;
     if (id === 'gSlot') g.slot = e.target.value;
+    if (id === 'gZone') g.zone = e.target.value;
     L.setGift(g);
+    if (id === 'gZone') { renderCart(); return; }
     var a = document.querySelector('#cartFoot a.btn--wa');
     if (a) a.href = L.waLink(L.orderMessage(L.getCatalog()), L.getCatalog());
   });
@@ -124,4 +139,19 @@
   else document.addEventListener('DOMContentLoaded', renderCount);
 
   window.lamsaCart = { open: openCart, close: closeCart, render: renderCart };
+
+  /* ---------- جدول الشحن في صفحة التواصل ---------- */
+  (function shipTable() {
+    var box = document.querySelector('[data-ship-table]');
+    if (!box) return;
+    var c = L.getCatalog();
+    var list = L.zones(c);
+    if (!list.length) { box.innerHTML = ''; return; }
+    box.innerHTML = '<table><thead><tr><th>المحافظة</th><th>الرسوم</th><th>المدة</th></tr></thead><tbody>' +
+      list.map(function (z) {
+        return '<tr><td><b>' + L.esc(z.name) + '</b>' + (z.note ? '<small>' + L.esc(z.note) + '</small>' : '') + '</td>' +
+          '<td>' + L.money(z.price) + '</td><td>' + L.esc(z.eta) + '</td></tr>';
+      }).join('') + '</tbody></table>';
+  })();
+
 })();

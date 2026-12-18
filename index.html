@@ -53,8 +53,8 @@
         </div>
         <div class="heroCopy">
           <span class="eyebrow">ورد وهدايا · الدقي، الجيزة</span>
-          <h1 class="heroTitle">بوكيه <em>يتكوّن</em> قدام عينك، ويوصل لباب البيت.</h1>
-          <p class="lede">ورد طازة وشوكولاتة وهدايا صغيرة، بنلفّها بإيدينا ونكتب كارت الإهداء بالرسالة اللي تبعتها. التوصيل في الجيزة، والطلب كله رسالة واتساب واحدة.</p>
+          <h1 class="heroTitle">ورد وشوكولاتة <em>وهدايا صغيرة</em> في الدقي.</h1>
+          <p class="lede">بنلف البوكيه في المحل ونكتب كارت الإهداء بالرسالة اللي تبعتها. التوصيل في الجيزة، ونفس اليوم لو الطلب قبل ٥ العصر، والطلب على واتساب.</p>
           <div class="heroActions">
             <a class="btn" href="shop.html">تسوّق البوكيهات</a>
             <a class="btn btn--ghost" href="contact.html">كلّمنا واتساب</a>
@@ -111,6 +111,34 @@
       </div>
     </section>
 
+    <section class="section section--tight" id="giftFinder">
+      <div class="wrap">
+        <div class="secHead">
+          <span class="secIndex">هدية في دقيقة</span>
+          <h2 class="h-section">٣ أسئلة وتلاقي الهدية</h2>
+          <p class="small">اختار لمين، والمناسبة، والميزانية، وإحنا نرشّحلك من المتجر.</p>
+        </div>
+        <form class="quizForm" id="quizForm">
+          <label class="field">لمين؟<select id="qAud" aria-label="لمين الهدية"></select></label>
+          <label class="field">المناسبة؟<select id="qCat" aria-label="المناسبة"></select></label>
+          <label class="field">الميزانية؟<select id="qBud" aria-label="الميزانية"></select></label>
+          <button class="btn" type="submit">اقترح عليا</button>
+        </form>
+        <div class="quizOut" id="quizOut" hidden aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="reviewsSection">
+      <div class="wrap">
+        <div class="secHead">
+          <span class="secIndex">تقييمات</span>
+          <h2 class="h-section">اللي طلبوا قالوا إيه</h2>
+        </div>
+        <div id="reviewsGrid"></div>
+        <p class="note">التقييمات دي نصوص تجريبية للعرض — الأسماء والتواريخ مبدئية، وبتتغير من لوحة الإدارة.</p>
+      </div>
+    </section>
+
     <section class="section section--tight" id="offersSection" hidden>
       <div class="wrap">
         <div class="secHead">
@@ -125,7 +153,7 @@
       <div class="wrap split">
         <div>
           <span class="secIndex">٠٣ — المحل</span>
-          <h2 class="h-section" style="margin:6px 0 14px">محل صغير في الدقي، شغله كله على الهدايا.</h2>
+          <h2 class="h-section" style="margin:6px 0 14px">عن لمسة</h2>
           <div class="prose">
             <p>لمسة بدأت من فكرة بسيطة: الهدية مش لازم تكون غالية، لازم تكون متعمولة بحس. بنختار الورد بنفسنا كل صبح، ونلفّه ورق كرافت ونربطه شريطة، وبعدين نكتب الكارت بالرسالة اللي إنت بتبعتها.</p>
             <p>بنشتغل في الدقي، وبنوصّل في الجيزة كلها. كل بوكيه بيتجهز في نفس اليوم، ومفيش عندنا مخزون قديم.</p>
@@ -157,7 +185,7 @@
         <div class="ctaBand">
           <div>
             <span class="eyebrow">محتار في الهدية؟</span>
-            <h2 class="h-section" style="margin-top:8px">ابعتلنا المناسبة والميزانية، وإحنا نرشّحلك.</h2>
+            <h2 class="h-section" style="margin-top:8px">محتار تختار إيه؟ ابعتلنا المناسبة والميزانية.</h2>
           </div>
           <a class="btn btn--wa" href="https://wa.me/201000000000" target="_blank" rel="noopener">كلّمنا على واتساب</a>
         </div>

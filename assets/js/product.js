@@ -11,7 +11,16 @@
 
   if (!p) {
     document.title = 'المنتج مش موجود — لمسة';
-    root.innerHTML = '<div class="empty" style="padding:50px 20px">المنتج ده مش موجود أو اتشال من المتجر.<br><a class="linkUnder" href="shop.html">ارجع للمتجر</a></div>';
+    var g = L.getGift();
+  var bItems = L.bundleItems(p, c);
+  var bSum = L.bundleSum(p, c);
+  var bundleBox = bItems.length
+    ? '<div class="bundleBox"><b>الباكدج فيه:</b><ul>' + bItems.map(function (it) {
+        return '<li><span>' + L.esc(it.product.name) + ' × ' + it.qty + '</span><span>' + L.money(it.product.price * it.qty) + '</span></li>';
+      }).join('') + '</ul>' +
+      '<p class="small">لو طلبتهم لوحدهم: <s>' + L.money(bSum) + '</s> — مع الباكدج بتوفر ' + L.money(Math.max(0, bSum - price)) + '</p></div>'
+    : '';
+  root.innerHTML = '<div class="empty" style="padding:50px 20px">المنتج ده مش موجود أو اتشال من المتجر.<br><a class="linkUnder" href="shop.html">ارجع للمتجر</a></div>';
     return;
   }
 
@@ -33,8 +42,17 @@
         '<span class="eyebrow">' + L.esc(catN) + '</span>' +
         '<h1 class="pdTitle">' + L.esc(p.name) + '</h1>' +
         '<div class="pdPrice"><span class="price">' + L.money(price) + '</span>' +
-          (d.percent > 0 ? '<s class="small">' + L.money(p.price) + '</s>' : '') + '</div>' +
+          ((d.percent > 0 || bSum > price) ? '<s class="small">' + L.money(bSum > price ? bSum : p.price) + '</s>' : '') + '</div>' +
         '<p class="pdDesc">' + L.esc(p.desc) + '</p>' +
+        bundleBox +
+        '<details class="giftBox" id="pdGift"><summary>بيانات الهدية: المرسل والمستلم</summary>' +
+          '<div class="giftGrid">' +
+            '<label>اسمك (المرسل)<input id="pdFrom" type="text" maxlength="40" placeholder="اسمك" value="' + L.esc(g.sender || '') + '"></label>' +
+            '<label>اسم المستلم<input id="pdRec" type="text" maxlength="40" placeholder="اسم اللي هتوصله" value="' + L.esc(g.recipient || '') + '"></label>' +
+            '<label>تليفون المستلم <span class="small">(اختياري)</span><input id="pdRecPhone" type="tel" inputmode="tel" maxlength="20" placeholder="01xxxxxxxxx" value="' + L.esc(g.recipientPhone || '') + '"></label>' +
+          '</div>' +
+          '<p class="small" style="margin-top:6px">البيانات دي بتتحفظ وتلاقيها في السلة وفي رسالة الطلب.</p>' +
+        '</details>' +
         '<ul class="pdSpecs">' +
           '<li><b>التوصيل</b><span>' + L.esc(s.deliveryNote) + '</span></li>' +
           '<li><b>التغليف</b><span>تغليف هدية مجاني، وكارت إهداء بنكتبه بإيدينا بالرسالة اللي تبعتها.</span></li>' +
@@ -53,13 +71,9 @@
       '</div>' +
     '</div>' +
     '<section class="section section--tight"><div class="secHead"><span class="secIndex">تقييمات</span><h2>اللي اشتروه قالوا إيه</h2>' +
-      '<div class="rating"><b>4.8</b><span class="stars">★★★★★</span><span class="small">من 27 تقييم</span></div></div>' +
-      '<div class="reviews">' +
-        '<article class="review"><div class="stars">★★★★★</div><b>منة ع.</b><span class="small">قبل 3 أسابيع</span>' +
-          '<p>البوكيه وصل زي الصورة بالظبط، والكارت كان مكتوب بخط حلو. التوصيل كان قبل الميعاد.</p></article>' +
-        '<article class="review"><div class="stars">★★★★☆</div><b>أحمد س.</b><span class="small">قبل شهر</span>' +
-          '<p>الورد فتح تاني يوم كمان، وده اللي خلاني أطلب تاني. بس كان نفسي يبقى فيه اختيار أكتر في الورق.</p></article>' +
-      '</div></section>' +
+      '<div class="rating" id="pdRating"></div></div>' +
+      '<div class="reviews" id="pdReviews"></div>' +
+      '<p class="note">التقييمات دي نصوص تجريبية للعرض — الأسماء والتواريخ مبدئية، وبتتغير من لوحة الإدارة.</p></section>' +
     '<section class="section section--tight"><div class="secHead secHead--row"><div><span class="eyebrow">من نفس القسم</span>' +
       '<h2>ممكن يعجبك كمان</h2></div><a class="linkUnder small" href="shop.html?cat=' + encodeURIComponent(p.cat) + '">كل ' + L.esc(catN) + '</a></div>' +
       '<div class="grid" id="relGrid"></div></section>';
@@ -73,6 +87,35 @@
     L.addToCart(p.id, qty);
     if (window.lamsaToast) window.lamsaToast('اتضاف للسلة');
     if (window.lamsaCart) window.lamsaCart.open();
+  });
+
+  /* تقييمات من البيانات */
+  var rvs = L.reviews(p.id, c);
+  var revBox = document.getElementById('pdReviews');
+  var rating = document.getElementById('pdRating');
+  if (rvs.length) {
+    var avg = rvs.reduce(function (a, r) { return a + (Number(r.stars) || 5); }, 0) / rvs.length;
+    if (rating) rating.innerHTML = '<b>' + (Math.round(avg * 10) / 10) + '</b><span class="stars">★★★★★</span><span class="small">من ' + rvs.length + ' تقييم</span>';
+    revBox.innerHTML = rvs.map(function (r) {
+      var st = '';
+      for (var i = 0; i < 5; i++) st += i < r.stars ? '★' : '☆';
+      return '<article class="review"><div class="stars">' + st + '</div><b>' + L.esc(r.name) + '</b>' +
+        '<span class="small">' + L.esc(r.date || '') + '</span><p>' + L.esc(r.text) + '</p></article>';
+    }).join('');
+  } else {
+    var rs = document.getElementById('pdReviews');
+    if (rs && rs.closest('section')) rs.closest('section').hidden = true;
+  }
+
+  /* بيانات الهدية من صفحة المنتج */
+  [['pdFrom', 'sender'], ['pdRec', 'recipient'], ['pdRecPhone', 'recipientPhone']].forEach(function (pair) {
+    var el = document.getElementById(pair[0]);
+    if (!el) return;
+    el.addEventListener('change', function () {
+      var gg = L.getGift();
+      gg[pair[1]] = el.value.trim();
+      L.setGift(gg);
+    });
   });
 
   var rel = L.products(c, p.cat).filter(function (x) { return x.id !== p.id; }).slice(0, 3);

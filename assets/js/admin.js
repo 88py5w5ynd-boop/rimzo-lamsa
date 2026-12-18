@@ -198,7 +198,7 @@
         desc: $('pDesc').value.trim(),
         price: price,
         cat: catId,
-        img: pendingImage || 'assets/img/bouquet-mixed.svg',
+        img: pendingImage || 'assets/products/p4.jpg',
         order: parseInt($('pOrder').value, 10) || maxOrder + 1
       });
       toast('المنتج اتضاف');
