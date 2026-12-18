@@ -11,16 +11,7 @@
 
   if (!p) {
     document.title = 'المنتج مش موجود — لمسة';
-    var g = L.getGift();
-  var bItems = L.bundleItems(p, c);
-  var bSum = L.bundleSum(p, c);
-  var bundleBox = bItems.length
-    ? '<div class="bundleBox"><b>الباكدج فيه:</b><ul>' + bItems.map(function (it) {
-        return '<li><span>' + L.esc(it.product.name) + ' × ' + it.qty + '</span><span>' + L.money(it.product.price * it.qty) + '</span></li>';
-      }).join('') + '</ul>' +
-      '<p class="small">لو طلبتهم لوحدهم: <s>' + L.money(bSum) + '</s> — مع الباكدج بتوفر ' + L.money(Math.max(0, bSum - price)) + '</p></div>'
-    : '';
-  root.innerHTML = '<div class="empty" style="padding:50px 20px">المنتج ده مش موجود أو اتشال من المتجر.<br><a class="linkUnder" href="shop.html">ارجع للمتجر</a></div>';
+      root.innerHTML = '<div class="empty" style="padding:50px 20px">المنتج ده مش موجود أو اتشال من المتجر.<br><a class="linkUnder" href="shop.html">ارجع للمتجر</a></div>';
     return;
   }
 
@@ -30,6 +21,15 @@
   var badge = L.offerLabel(p, c);
   var catN = L.catName(p.cat, c);
   var s = c.settings;
+  var g = L.getGift();
+  var bItems = L.bundleItems(p, c);
+  var bSum = L.bundleSum(p, c);
+  var bundleBox = bItems.length
+    ? '<div class="bundleBox"><b>الباكدج فيه:</b><ul>' + bItems.map(function (it) {
+        return '<li><span>' + L.esc(it.product.name) + ' × ' + it.qty + '</span><span>' + L.money(it.product.price * it.qty) + '</span></li>';
+      }).join('') + '</ul>' +
+      '<p class="small">لو طلبتهم لوحدهم: <s>' + L.money(bSum) + '</s> — مع الباكدج بتوفر ' + L.money(Math.max(0, bSum - price)) + '</p></div>'
+    : '';
 
   root.innerHTML =
     '<nav class="crumbs" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><span>/</span>' +

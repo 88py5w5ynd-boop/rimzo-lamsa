@@ -196,8 +196,11 @@
   function clearCart() { setCart([]); }
 
   function getGift() {
-    try { var raw = localStorage.getItem(GIFT_KEY); return raw ? JSON.parse(raw) : {}; }
-    catch (e) { return {}; }
+    try {
+      var raw = localStorage.getItem(GIFT_KEY);
+      var g = raw ? JSON.parse(raw) : {};
+      return (g && typeof g === "object") ? g : {};
+    } catch (e) { return {}; }
   }
   function setGift(g) { localStorage.setItem(GIFT_KEY, JSON.stringify(g || {})); }
 
