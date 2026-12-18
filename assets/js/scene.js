@@ -50,25 +50,25 @@
     scene.add(rim);
 
     var root = new THREE.Group();
-    root.position.y = -0.02;
+    root.position.y = 0.06;
     scene.add(root);
 
     /* paper wrap: a cone open at the top */
     var paper = new THREE.MeshStandardMaterial({ color: 0xF1E4CC, roughness: 0.96, metalness: 0, side: THREE.DoubleSide });
-    var wrap = new THREE.Mesh(new THREE.CylinderGeometry(1.02, 0.26, 1.62, 26, 1, true), paper);
-    wrap.position.y = -0.72;
+    var wrap = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.24, 1.45, 26, 1, true), paper);
+    wrap.position.y = -0.66;
     root.add(wrap);
 
-    var paperEdge = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.028, 6, 30),
+    var paperEdge = new THREE.Mesh(new THREE.TorusGeometry(0.93, 0.026, 6, 30),
       new THREE.MeshStandardMaterial({ color: 0xD9C6A4, roughness: 0.9 }));
     paperEdge.rotation.x = Math.PI / 2;
-    paperEdge.position.y = 0.09;
+    paperEdge.position.y = 0.065;
     root.add(paperEdge);
 
-    var band = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.045, 7, 26),
+    var band = new THREE.Mesh(new THREE.TorusGeometry(0.47, 0.042, 7, 26),
       new THREE.MeshStandardMaterial({ color: 0xB85F6B, roughness: 0.55 }));
     band.rotation.x = Math.PI / 2;
-    band.position.y = -0.42;
+    band.position.y = -0.4;
     root.add(band);
 
     /* leaves peeking out of the wrap */
@@ -131,6 +131,7 @@
       );
       g.rotation.copy(finalRot);
       g.scale.setScalar(0.001);
+      g.userData.finalScale = 1.12;
 
       var from = new THREE.Vector3(pos[0] * 0.7, pos[1] - 0.02, pos[2] * 0.7);
       var to = new THREE.Vector3(0, -0.5, 0);
@@ -200,7 +201,7 @@
         if (p < 1) done = false;
         var e = easeOut(p);
         b.group.position.lerpVectors(b.start, b.target, e);
-        b.group.scale.setScalar(0.001 + 0.999 * e);
+        b.group.scale.setScalar(0.001 + 0.999 * e * (b.group.userData.finalScale || 1));
         b.group.rotation.set(
           b.startRot.x + (b.finalRot.x - b.startRot.x) * e,
           b.startRot.y + (b.finalRot.y - b.startRot.y) * e,
