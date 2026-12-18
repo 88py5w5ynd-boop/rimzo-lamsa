@@ -30,7 +30,7 @@
     var renderer = new THREE.WebGLRenderer({
       canvas: canvas, antialias: !isSmall, alpha: true, powerPreference: 'low-power'
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSmall ? 1.6 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSmall ? 1.35 : 1.75));
     renderer.setSize(W, H, false);
 
     var scene = new THREE.Scene();
@@ -55,17 +55,17 @@
 
     /* paper wrap: a cone open at the top */
     var paper = new THREE.MeshStandardMaterial({ color: 0xF1E4CC, roughness: 0.96, metalness: 0, side: THREE.DoubleSide });
-    var wrap = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 0.22, 1.3, 26, 1, true), paper);
+    var wrap = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 0.22, 1.3, isSmall ? 18 : 26, 1, true), paper);
     wrap.position.y = -0.6;
     root.add(wrap);
 
-    var paperEdge = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.026, 6, 30),
+    var paperEdge = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.026, 6, isSmall ? 20 : 30),
       new THREE.MeshStandardMaterial({ color: 0xD9C6A4, roughness: 0.9 }));
     paperEdge.rotation.x = Math.PI / 2;
     paperEdge.position.y = 0.045;
     root.add(paperEdge);
 
-    var band = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.04, 7, 26),
+    var band = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.04, isSmall ? 5 : 7, isSmall ? 18 : 26),
       new THREE.MeshStandardMaterial({ color: 0xB85F6B, roughness: 0.55 }));
     band.rotation.x = Math.PI / 2;
     band.position.y = -0.34;
@@ -73,7 +73,7 @@
 
     /* leaves peeking out of the wrap */
     var leafMat = new THREE.MeshStandardMaterial({ color: 0x466B4E, roughness: 0.9 });
-    var leafGeo = new THREE.SphereGeometry(0.3, 7, 5);
+    var leafGeo = new THREE.SphereGeometry(0.3, isSmall ? 6 : 7, 5);
     for (var li = 0; li < 6; li++) {
       var leaf = new THREE.Mesh(leafGeo, leafMat);
       var la = (li / 6) * Math.PI * 2 + 0.3;
@@ -91,8 +91,8 @@
       [0, 0.98, 0.06], [0.56, 0.76, 0.14], [-0.56, 0.78, 0.12],
       [0.3, 0.6, 0.46], [-0.32, 0.62, 0.44], [0.66, 0.42, -0.16], [-0.64, 0.44, -0.14]
     ];
-    var petalGeo = new THREE.SphereGeometry(0.17, 9, 7);
-    var coreGeo = new THREE.SphereGeometry(0.045, 8, 6);
+    var petalGeo = new THREE.SphereGeometry(0.17, isSmall ? 7 : 9, isSmall ? 5 : 7);
+    var coreGeo = new THREE.SphereGeometry(0.045, 6, 5);
     var stemMat = new THREE.MeshStandardMaterial({ color: 0x3F6047, roughness: 0.9 });
     var stemGeo = new THREE.CylinderGeometry(0.017, 0.017, 1, 5);
 
@@ -104,8 +104,8 @@
       var matIn = new THREE.MeshStandardMaterial({ color: innerCol, roughness: 0.55, metalness: 0.02 });
       var coreMat = new THREE.MeshStandardMaterial({ color: 0xC79F5E, roughness: 0.5 });
 
-      for (var k = 0; k < 7; k++) {
-        var a = (k / 7) * Math.PI * 2;
+      for (var k = 0; k < (isSmall ? 5 : 7); k++) {
+        var a = (k / (isSmall ? 5 : 7)) * Math.PI * 2;
         var petal = new THREE.Mesh(petalGeo, mat);
         petal.position.set(Math.cos(a) * 0.145, 0.015, Math.sin(a) * 0.145);
         petal.scale.set(0.44, 0.2, 0.95);
@@ -113,8 +113,8 @@
         petal.rotation.z = 0.58;
         g.add(petal);
       }
-      for (var k2 = 0; k2 < 4; k2++) {
-        var a2 = (k2 / 4) * Math.PI * 2 + 0.7;
+      for (var k2 = 0; k2 < (isSmall ? 3 : 4); k2++) {
+        var a2 = (k2 / (isSmall ? 3 : 4)) * Math.PI * 2 + 0.7;
         var inner = new THREE.Mesh(petalGeo, matIn);
         inner.position.set(Math.cos(a2) * 0.062, 0.06, Math.sin(a2) * 0.062);
         inner.scale.set(0.34, 0.17, 0.6);
