@@ -92,7 +92,7 @@
       [0.3, 0.6, 0.46], [-0.32, 0.62, 0.44], [0.66, 0.42, -0.16], [-0.64, 0.44, -0.14]
     ];
     var petalGeo = new THREE.SphereGeometry(0.17, 9, 7);
-    var coreGeo = new THREE.SphereGeometry(0.06, 8, 6);
+    var coreGeo = new THREE.SphereGeometry(0.045, 8, 6);
     var stemMat = new THREE.MeshStandardMaterial({ color: 0x3F6047, roughness: 0.9 });
     var stemGeo = new THREE.CylinderGeometry(0.017, 0.017, 1, 5);
 
@@ -104,20 +104,20 @@
       var matIn = new THREE.MeshStandardMaterial({ color: innerCol, roughness: 0.55, metalness: 0.02 });
       var coreMat = new THREE.MeshStandardMaterial({ color: 0xC79F5E, roughness: 0.5 });
 
-      for (var k = 0; k < 8; k++) {
-        var a = (k / 8) * Math.PI * 2;
+      for (var k = 0; k < 7; k++) {
+        var a = (k / 7) * Math.PI * 2;
         var petal = new THREE.Mesh(petalGeo, mat);
-        petal.position.set(Math.cos(a) * 0.155, 0.015, Math.sin(a) * 0.155);
-        petal.scale.set(0.62, 0.26, 0.95);
+        petal.position.set(Math.cos(a) * 0.145, 0.015, Math.sin(a) * 0.145);
+        petal.scale.set(0.44, 0.2, 0.95);
         petal.rotation.y = -a;
         petal.rotation.z = 0.58;
         g.add(petal);
       }
-      for (var k2 = 0; k2 < 5; k2++) {
-        var a2 = (k2 / 5) * Math.PI * 2 + 0.6;
+      for (var k2 = 0; k2 < 4; k2++) {
+        var a2 = (k2 / 4) * Math.PI * 2 + 0.7;
         var inner = new THREE.Mesh(petalGeo, matIn);
-        inner.position.set(Math.cos(a2) * 0.075, 0.055, Math.sin(a2) * 0.075);
-        inner.scale.set(0.42, 0.2, 0.62);
+        inner.position.set(Math.cos(a2) * 0.062, 0.06, Math.sin(a2) * 0.062);
+        inner.scale.set(0.34, 0.17, 0.6);
         inner.rotation.y = -a2;
         inner.rotation.z = 0.95;
         g.add(inner);
@@ -128,7 +128,7 @@
 
       g.position.set(pos[0], pos[1], pos[2]);
       var finalRot = new THREE.Euler(
-        -1.12 + (Math.random() - 0.5) * 0.18,
+        -1.05 + (Math.random() - 0.5) * 0.42,
         (Math.random() - 0.5) * 0.5,
         (Math.random() - 0.5) * 0.22
       );
