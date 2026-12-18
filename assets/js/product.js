@@ -121,4 +121,18 @@
   var rel = L.products(c, p.cat).filter(function (x) { return x.id !== p.id; }).slice(0, 3);
   if (!rel.length) rel = L.products(c).filter(function (x) { return x.id !== p.id; }).slice(0, 3);
   document.getElementById('relGrid').innerHTML = rel.map(function (x) { return L.cardHTML(x, c); }).join('');
+
+  /* شريط شراء سفلي على الموبايل */
+  (function stickyBar() {
+    var pr = L.priceOf(p, c);
+    var bar = document.createElement('div');
+    bar.className = 'stickyBuy';
+    bar.innerHTML = '<span class="sbPrice">' + L.money(pr) + '</span><button type="button" class="btn">أضف للسلة</button>';
+    document.body.appendChild(bar);
+    bar.querySelector('button').addEventListener('click', function () {
+      L.addToCart(p.id, 1);
+      if (window.lamsaToast) window.lamsaToast('تمت الإضافة للسلة');
+    });
+    window.addEventListener('scroll', function () { bar.classList.toggle('on', window.scrollY > 300); }, { passive: true });
+  })();
 })();

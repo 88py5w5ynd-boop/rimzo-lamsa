@@ -2,6 +2,7 @@
    Everything lives in localStorage so the shop owner can edit from admin.html. */
 (function (global) {
   'use strict';
+  var TRUCK_SVG = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7h10v8H3z\"/><path d=\"M13 10h4l3 3v2h-7z\"/><circle cx=\"7\" cy=\"17\" r=\"1.6\"/><circle cx=\"17\" cy=\"17\" r=\"1.6\"/></svg>";
 
   var CATALOG_KEY = 'lamsa.catalog.v1';
   var CART_KEY = 'lamsa.cart.v1';
@@ -26,17 +27,17 @@
       { id: 'dried',    name: 'ورد مجفف ومزهريات', order: 4 }
     ],
     products: [
-      { id: 'p1',  name: 'بوكيه «بداية»', desc: 'سبع وردات بلدي أحمر، ملفوفة بورق كرافت ومربوطة بشريطة حرير. أول هدية تنفع لأي مناسبة.', price: 450, cat: 'bouquets', audience: ['love', 'friend'], img: 'assets/products/p1.jpg', order: 1 },
-      { id: 'p2',  name: 'بوكيه «جوري»', desc: 'ورد جوري وردي مع وردة كريمي، عطر قوي بيفضل معاه أسبوع لو اتقص كل يومين.', price: 520, cat: 'bouquets', audience: ['love'], img: 'assets/products/p2.jpg', order: 2 },
-      { id: 'p3',  name: 'بوكيه «أبيض هادي»', desc: 'ورد أبيض وكريمي بتغليف بيج، مناسب للتهاني والزيارات الرسمية.', price: 380, cat: 'bouquets', audience: ['family', 'work'], img: 'assets/products/p3.jpg', order: 3 },
-      { id: 'p4',  name: 'بوكيه «موسم»', desc: 'خليط من الورد الموسمي بألوان السنة، بيتغير شكله حسب المتاح في اليوم.', price: 600, cat: 'bouquets', audience: ['love', 'friend'], img: 'assets/products/p4.jpg', order: 4 },
-      { id: 'p5',  name: 'صندوق شوكولاتة ١٦ قطعة', desc: 'شوكولاتة بلجيكي حشو براليه وبندق، في صندوق خشب بغطا ذهبي.', price: 320, cat: 'choco', audience: ['family', 'work'], img: 'assets/products/p5.jpg', order: 1 },
-      { id: 'p6',  name: 'شوكولاتة ووردة', desc: 'صندوق شوكولاتة صغير مع وردة حمراء، أسهل هدية سريعة ومش مكلفة.', price: 240, cat: 'choco', audience: ['friend', 'work'], img: 'assets/products/p6.jpg', order: 2 },
-      { id: 'p7',  name: 'علبة هدية: شمعة وكارت', desc: 'شمعة فانيليا في برطمان، مع كارت إهداء بنكتبه بإيدينا بالرسالة اللي تبعتها.', price: 190, cat: 'gifts', audience: ['friend', 'family'], img: 'assets/products/p7.jpg', order: 1 },
-      { id: 'p8',  name: 'كوب سيراميك وشوكولاتة', desc: 'كوب سيراميك بلون بيج، جواه شوكولاتة ساخنة وقطع شوكولاتة صغيرة.', price: 220, cat: 'gifts', audience: ['work', 'friend'], img: 'assets/products/p8.jpg', order: 2 },
+      { id: 'p1',  name: 'بوكيه ورد بلدي أحمر – ٧ وردات', desc: 'سبع وردات بلدي أحمر، ملفوفة بورق كرافت ومربوطة بشريطة حرير. أول هدية تنفع لأي مناسبة.', price: 450, cat: 'bouquets', audience: ['love', 'friend'], img: 'assets/products/p1.jpg', order: 1 },
+      { id: 'p2',  name: 'ورد جوري وردي في فازة', desc: 'ورد جوري وردي مع وردة كريمي، عطر قوي بيفضل معاه أسبوع لو اتقص كل يومين.', price: 520, cat: 'bouquets', audience: ['love'], img: 'assets/products/p2.jpg', order: 2 },
+      { id: 'p3',  name: 'بوكيه ورد أبيض – وسط', desc: 'ورد أبيض وكريمي بتغليف بيج، مناسب للتهاني والزيارات الرسمية.', price: 380, cat: 'bouquets', audience: ['family', 'work'], img: 'assets/products/p3.jpg', order: 3 },
+      { id: 'p4',  name: 'بوكيه ورد هولندي مشكّل – كبير', desc: 'خليط من الورد الموسمي بألوان السنة، بيتغير شكله حسب المتاح في اليوم.', price: 600, cat: 'bouquets', audience: ['love', 'friend'], img: 'assets/products/p4.jpg', order: 4 },
+      { id: 'p5',  name: 'بوكس شوكولاتة بلجيكي ١٦ قطعة', desc: 'شوكولاتة بلجيكي حشو براليه وبندق، في صندوق خشب بغطا ذهبي.', price: 320, cat: 'choco', audience: ['family', 'work'], img: 'assets/products/p5.jpg', order: 1 },
+      { id: 'p6',  name: 'شوكولاتة فادج بالبندق', desc: 'صندوق شوكولاتة صغير مع وردة حمراء، أسهل هدية سريعة ومش مكلفة.', price: 240, cat: 'choco', audience: ['friend', 'work'], img: 'assets/products/p6.jpg', order: 2 },
+      { id: 'p7',  name: 'علبة هدية مغلّفة بشريط حرير', desc: 'علبة هدية جاهزة بتغليف كرافت وشريط حرير، بنحط جواها اللي تختاره: شمعة معطرة أو شوكولاتة، ومعاها كارت إهداء بنكتبه بإيدينا بالرسالة اللي تبعتها.', price: 190, cat: 'gifts', audience: ['friend', 'family'], img: 'assets/products/p7.jpg', order: 1 },
+      { id: 'p8',  name: 'مج سيراميك فخار', desc: 'مج سيراميك بلون الطين، ٣٠٠ مل، بيدخل الميكروويف وغسالة الأطباق. بيتغلف مع كارت إهداء لو طلبت.', price: 220, cat: 'gifts', audience: ['work', 'friend'], img: 'assets/products/p8.jpg', order: 2 },
       { id: 'p9',  name: 'مزهرية فخار وورد مجفف', desc: 'مزهرية فخار صغيرة معمولة بإيد، مع باقة ورد مجفف بتعيش سنة كاملة.', price: 340, cat: 'dried', audience: ['family', 'love'], img: 'assets/products/p9.jpg', order: 1 },
       { id: 'p10', name: 'باقة ورد مجفف «لاست»', desc: 'ورد مجفف طبيعي مربوط بالخيش، بيتعلق على الحيطة أو يتحط في مزهرية.', price: 260, cat: 'dried', audience: ['friend', 'family'], img: 'assets/products/p10.jpg', order: 2 },
-      { id: 'p11', name: 'بوكس «الحب الكامل»', desc: 'بوكيه «جوري» مع صندوق شوكولاتة ١٦ قطعة، بيتلفّوا سوا في علبة واحدة بسعر أقل من إنك تطلبهم لوحدهم. مناسب للطلبات الكبيرة والمناسبات.', price: 720, cat: 'gifts', audience: ['love'], img: 'assets/products/p11.jpg', order: 3, bundle: [{ id: 'p2', qty: 1 }, { id: 'p5', qty: 1 }] },
+      { id: 'p11', name: 'بوكس ورد وشوكولاتة', desc: 'بوكيه ورد جوري وسط مع بوكس شوكولاتة ١٦ قطعة، بيتلفّوا سوا في علبة واحدة بسعر أقل من إنك تطلبهم لوحدهم. مناسب للطلبات الكبيرة والمناسبات.', price: 720, cat: 'gifts', audience: ['love'], img: 'assets/products/p11.jpg', order: 3, bundle: [{ id: 'p2', qty: 1 }, { id: 'p5', qty: 1 }] },
     ],
     shipping: [
       { id: 'giza',  name: 'الجيزة', price: 45, eta: 'نفس اليوم لو الطلب قبل ٥ العصر', note: 'الدقي والمهندسين والعجوزة وباقي الجيزة' },
@@ -259,14 +260,17 @@
   function cardHTML(p, c) {
     c = c || getCatalog();
     var d = discountFor(p, c), price = priceOf(p, c), badge = offerLabel(p, c);
-    return '<a class="card" href="product.html?id=' + encodeURIComponent(p.id) + '">' +
-      '<div class="cardMedia">' + (badge ? '<span class="badge ' + badge.cls + '">' + esc(badge.text) + '</span>' : '') +
-      '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" width="800" height="1000"></div>' +
+    var url = 'product.html?id=' + encodeURIComponent(p.id);
+    return '<article class="card">' +
+      '<a class="cardMedia" href="' + url + '">' + (badge ? '<span class="badge ' + badge.cls + '">' + esc(badge.text) + '</span>' : '') +
+      '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" width="800" height="1000"></a>' +
       '<div class="cardBody"><span class="cardCat">' + esc(catName(p.cat, c)) + '</span>' +
-      '<span class="cardName">' + esc(p.name) + '</span>' +
+      '<a class="cardName" href="' + url + '">' + esc(p.name) + '</a>' +
       '<div class="cardFoot"><span class="price">' + money(price) +
-      (d.percent > 0 ? ' <s>' + money(p.price) + '</s>' : '') + '</span>' +
-      '<span class="small">التفاصيل ←</span></div></div></a>';
+      (d.percent > 0 ? ' <s>' + money(p.price) + '</s>' : '') + '</span></div>' +
+      '<button class="cardAdd" type="button" data-add-card="' + esc(p.id) + '">أضف للسلة</button>' +
+      '<span class="cardDeliv">' + TRUCK_SVG + ' توصيل الجيزة نفس اليوم</span>' +
+      '</div></article>';
   }
 
   global.Lamsa = {

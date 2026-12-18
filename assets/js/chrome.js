@@ -154,4 +154,54 @@
       }).join('') + '</tbody></table>';
   })();
 
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-add-card]');
+    if (!b) return;
+    e.preventDefault();
+    L.addToCart(b.getAttribute('data-add-card'), 1);
+    if (window.lamsaToast) window.lamsaToast('تمت الإضافة للسلة');
+    openCart();
+  });
+})();
+
+/* تنقل سفلي على الموبايل */
+(function () {
+  function cartOpen() {
+    if (window.lamsaCart && window.lamsaCart.open) return window.lamsaCart.open();
+    if (window.BesmakCart && window.BesmakCart.open) return window.BesmakCart.open();
+    var b = document.querySelector('#cartBtn, [data-cart-open], .cartBtn, .cart-open');
+    if (b) b.click();
+  }
+  function mount() {
+    if (document.querySelector('.bottom-nav')) return;
+    var page = (location.pathname.split('/').pop() || 'index.html');
+    var nav = document.createElement('nav');
+    nav.className = 'bottom-nav';
+    nav.setAttribute('aria-label', 'تنقل سريع');
+    nav.innerHTML =
+      '<a href="index.html" class="' + (page === 'index.html' || page === '' ? 'on' : '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/></svg><span>الرئيسية</span></a>' +
+      '<a href="shop.html" class="' + (/^(shop|product)\.html$/.test(page) ? 'on' : '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1.4 11.2a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8L4 8Z"/><path d="M9 8V6.4a3 3 0 0 1 6 0V8"/></svg><span>المتجر</span></a>' +
+      '<a href="#" data-bn-cart><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L20 7H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>السلة</span><i class="bn-count" hidden>0</i></a>' +
+      '<a href="contact.html" class="' + (page === 'contact.html' ? 'on' : '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>تواصل</span></a>';
+    document.body.appendChild(nav);
+    nav.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-bn-cart]');
+      if (a) { e.preventDefault(); cartOpen(); }
+    });
+    var src = document.querySelector('#cartCount, [data-cart-count], .cart-count, #cartBadge');
+    var dst = nav.querySelector('.bn-count');
+    if (src && dst) {
+      function sync() {
+        var n = parseInt((src.textContent || '').trim(), 10);
+        if (!isNaN(n) && n > 0) { dst.hidden = false; dst.textContent = n; }
+        else { dst.hidden = true; }
+      }
+      sync();
+      new MutationObserver(sync).observe(src, { childList: true, characterData: true, subtree: true });
+      document.addEventListener('cart:change', function () { setTimeout(sync, 30); });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
 })();
