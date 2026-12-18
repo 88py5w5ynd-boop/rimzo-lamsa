@@ -116,7 +116,6 @@
     L.setGift(g);
     var a = document.querySelector('#cartFoot a.btn--wa');
     if (a) a.href = L.waLink(L.orderMessage(L.getCatalog()), L.getCatalog());
-    if (window.lamsaToast) window.lamsaToast('تفاصيل الهدية اتحفظت');
   });
 
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCart(); });
