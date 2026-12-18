@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>لوحة الإدارة — لمسة</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%232C4534'/%3E%3Cpath d='M20 9c3.2 2.6 5 4.7 5 7.2a5 5 0 0 1-10 0C15 13.7 16.8 11.6 20 9z' fill='%23E4B7BC'/%3E%3Cpath d='M20 20v11' stroke='%23C9A56A' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="adminBody">
+
+  <header class="adminTop">
+    <div class="wrap">
+      <div style="display:flex;align-items:center;gap:12px">
+        <b>لمسة — لوحة الإدارة</b>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <a class="small" href="index.html" style="color:#E9E1CF;border-bottom:1px solid #6C7F63">عرض الموقع</a>
+        <button class="btn btn--sm btn--ghost" id="logoutBtn" type="button" hidden style="color:#F2EDE1;border-color:#6C7F63">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- login -->
+    <div id="loginView" hidden>
+      <div class="loginBox">
+        <span class="eyebrow">لوحة الإدارة</span>
+        <h1 style="margin-top:8px">ادخل بكلمة السر</h1>
+        <p class="small" style="margin-bottom:16px">الصفحة دي لصاحب المحل بس. البيانات بتتحفظ على الجهاز اللي بتفتح منه.</p>
+        <form id="loginForm">
+          <div class="field">
+            <label for="loginPass">كلمة السر</label>
+            <input id="loginPass" type="password" autocomplete="current-password" required>
+          </div>
+          <p class="small" id="loginErr" style="color:var(--danger);min-height:1.4em"></p>
+          <button class="btn btn--block" type="submit">دخول</button>
+        </form>
+        <p class="adminNote" style="margin-top:16px">أول مرة؟ كلمة السر الافتراضية <b>lamsa2026</b> — غيّرها من تبويب «الإعدادات».</p>
+      </div>
+    </div>
+
+    <!-- app -->
+    <div id="adminView" hidden>
+      <div class="adminTabs" role="tablist" aria-label="أقسام اللوحة">
+        <button type="button" role="tab" data-panel="tab-products" aria-selected="true">المنتجات</button>
+        <button type="button" role="tab" data-panel="tab-categories" aria-selected="false">الأقسام</button>
+        <button type="button" role="tab" data-panel="tab-offers" aria-selected="false">العروض</button>
+        <button type="button" role="tab" data-panel="tab-settings" aria-selected="false">الإعدادات</button>
+        <button type="button" role="tab" data-panel="tab-data" aria-selected="false">البيانات</button>
+      </div>
+
+      <section class="panel" id="tab-products">
+        <h2 id="pFormTitle">منتج جديد</h2>
+        <span class="small">الاسم والسعر مطلوبين. الصورة بتتصغّر أوتوماتيك لو رفعتها من الموبايل.</span>
+        <form id="pForm">
+          <div class="rowForm">
+            <div class="field">
+              <label for="pName">اسم المنتج</label>
+              <input id="pName" type="text" required placeholder="مثال: بوكيه «بداية»">
+            </div>
+            <div class="field">
+              <label for="pPrice">السعر (ج.م)</label>
+              <input id="pPrice" type="number" min="0" step="5" required placeholder="450">
+            </div>
+            <div class="field">
+              <label for="pCat">القسم</label>
+              <select id="pCat"></select>
+            </div>
+            <div class="field">
+              <label for="pOrder">الترتيب جوه القسم</label>
+              <input id="pOrder" type="number" min="1" step="1" placeholder="تلقائي">
+            </div>
+            <div class="field full">
+              <label for="pDesc">الوصف</label>
+              <textarea id="pDesc" placeholder="سطرين عن المنتج: الحجم، الورد المستخدم، إمتى ينفع."></textarea>
+            </div>
+            <div class="field full">
+              <label for="pImg">صورة المنتج</label>
+              <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+                <label class="btn btn--ghost btn--sm" style="cursor:pointer;margin:0">ارفع صورة من الموبايل<input id="pImg" type="file" accept="image/*" style="display:none"></label>
+                <img id="imgPreview" class="imgPreview" alt="" hidden>
+              </div>
+              <span class="adminNote">لو مرفعتش صورة، بنحط صورة ورد مبدئية.</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+            <button class="btn" type="submit" id="pSubmit">ضيف المنتج</button>
+            <button class="btn btn--ghost" type="button" id="pCancel" hidden>إلغاء التعديل</button>
+          </div>
+        </form>
+        <hr class="rule" style="margin:18px 0 6px">
+        <div id="productList" class="adminList"></div>
+      </section>
+
+      <section class="panel" id="tab-categories" hidden>
+        <h2>الأقسام</h2>
+        <span class="small">الترتيب هنا هو ترتيب ظهور الأقسام في الموقع.</span>
+        <form id="catForm" style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
+          <div class="field" style="flex:1 1 200px;margin:0">
+            <label for="catName">قسم جديد</label>
+            <input id="catName" type="text" placeholder="مثال: بالونات">
+          </div>
+          <button class="btn" type="submit">ضيف القسم</button>
+        </form>
+        <div id="catList" class="adminList"></div>
+      </section>
+
+      <section class="panel" id="tab-offers" hidden>
+        <h2>العروض</h2>
+        <span class="small">٣ أنواع: خصم على منتج، خصم على قسم كامل، أو اشتري ٢ والتالت هدية.</span>
+        <form id="offerForm">
+          <div class="rowForm">
+            <div class="field">
+              <label for="oType">نوع العرض</label>
+              <select id="oType">
+                <option value="product">خصم على منتج</option>
+                <option value="category">خصم على قسم</option>
+                <option value="bogo">اشتري ٢ والتالت هدية</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="oTarget">الحاجة اللي عليها العرض</label>
+              <select id="oTarget"></select>
+            </div>
+            <div class="field">
+              <label for="oPercent">نسبة الخصم ٪</label>
+              <input id="oPercent" type="number" min="1" max="90" step="1" placeholder="15">
+            </div>
+          </div>
+          <button class="btn" type="submit" style="margin-top:6px">ضيف العرض</button>
+        </form>
+        <hr class="rule" style="margin:18px 0 6px">
+        <div id="offerList"></div>
+      </section>
+
+      <section class="panel" id="tab-settings" hidden>
+        <h2>بيانات المحل</h2>
+        <span class="small">الأرقام هنا هي اللي بتظهر في الفوتر وصفحة التواصل، ورقم الواتساب اللي بيتبعت عليه الطلب.</span>
+        <form id="settingsForm">
+          <div class="rowForm">
+            <div class="field">
+              <label for="sName">اسم المحل</label>
+              <input id="sName" type="text">
+            </div>
+            <div class="field">
+              <label for="sTag">السطر اللي تحت الاسم</label>
+              <input id="sTag" type="text">
+            </div>
+            <div class="field">
+              <label for="sPhone">رقم الموبايل (زي ما يظهر)</label>
+              <input id="sPhone" type="text" dir="ltr">
+            </div>
+            <div class="field">
+              <label for="sWa">رقم الواتساب (بكود الدولة، أرقام بس)</label>
+              <input id="sWa" type="text" dir="ltr" inputmode="numeric" placeholder="201000000000">
+            </div>
+            <div class="field">
+              <label for="sAddress">العنوان</label>
+              <input id="sAddress" type="text">
+            </div>
+            <div class="field">
+              <label for="sCity">المدينة</label>
+              <input id="sCity" type="text">
+            </div>
+            <div class="field full">
+              <label for="sDelivery">سطر التوصيل</label>
+              <textarea id="sDelivery"></textarea>
+            </div>
+          </div>
+          <button class="btn" type="submit">حفظ الإعدادات</button>
+        </form>
+
+        <hr class="rule" style="margin:22px 0 14px">
+        <h2 style="font-size:1.05rem">كلمة سر اللوحة</h2>
+        <span class="small">٤ حروف على الأقل. اللوحة دي حماية بسيطة، مش خزنة.</span>
+        <form id="passForm">
+          <div class="rowForm">
+            <div class="field">
+              <label for="passNow">كلمة السر الحالية</label>
+              <input id="passNow" type="password" autocomplete="current-password">
+            </div>
+            <div class="field">
+              <label for="passNew">كلمة السر الجديدة</label>
+              <input id="passNew" type="password" autocomplete="new-password">
+            </div>
+          </div>
+          <button class="btn btn--ghost" type="submit" style="margin-top:6px">غيّر كلمة السر</button>
+        </form>
+      </section>
+
+      <section class="panel" id="tab-data" hidden>
+        <h2>النسخ الاحتياطي</h2>
+        <span class="small">كل حاجة محفوظة على الجهاز ده. نزّل نسخة كل فترة، ولو غيّرت الموبايل استوردها هنا.</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
+          <button class="btn" type="button" id="exportBtn">نزّل نسخة JSON</button>
+          <label class="btn btn--ghost" style="cursor:pointer">
+            استورد نسخة
+            <input id="importFile" type="file" accept="application/json,.json" style="display:none">
+          </label>
+          <button class="btn btn--ghost" type="button" id="resetBtn" style="border-color:var(--danger);color:var(--danger)">رجوع للبيانات الأصلية</button>
+        </div>
+        <p class="adminNote">المساحة المستخدمة: <b id="storageUse">—</b></p>
+        <p class="adminNote">«رجوع للبيانات الأصلية» بيمسح كل تعديلاتك (منتجات، أقسام، عروض، إعدادات) ويرجّع المنتجات اللي جهزناها.</p>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="aToast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>
