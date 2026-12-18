@@ -218,6 +218,7 @@
       }
       root.rotation.y = rotY + drag + scrollRot;
       renderer.render(scene, cam);
+      if (fallbackEl && !fallbackEl.hidden) fallbackEl.hidden = true;
     }
 
     function resize() {
