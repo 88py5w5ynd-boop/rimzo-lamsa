@@ -140,17 +140,4 @@
     [audSel, catSel, budSel].forEach(function (s) { s.addEventListener('change', run); });
   }
 
-  /* ---------- تقييمات ---------- */
-  var revGrid = document.getElementById('reviewsGrid');
-  if (revGrid) {
-    var rv = L.reviews('', c).slice(0, 3);
-    revGrid.innerHTML = rv.length ? '<div class="reviews">' + rv.map(function (r) {
-      var st = '';
-      for (var i = 0; i < 5; i++) st += i < r.stars ? '★' : '☆';
-      return '<article class="review"><div class="stars">' + st + '</div>' +
-        '<b>' + L.esc(r.name) + '</b><span class="small">' + L.esc(r.date || '') + '</span>' +
-        '<p>' + L.esc(r.text) + '</p></article>';
-    }).join('') + '</div>' : '<div class="empty">مفيش تقييمات لسه.</div>';
-  }
-
 })();

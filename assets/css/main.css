@@ -550,3 +550,40 @@ ul,ol{margin:0;padding:0;list-style:none}
   a.brand{min-height:44px;display:inline-flex;align-items:center}
   input:not([type="checkbox"]):not([type="radio"]),select,textarea{min-height:44px}
 }
+
+/* ضبط نهائي: نص اساسي 16px واهداف لمس 44px */
+.footLine{display:block;font-size:.78rem;color:var(--muted);line-height:1.7}
+.credit{font-size:.78rem;color:var(--muted);letter-spacing:.02em}
+@media (max-width:759px){
+  body{font-size:16px}
+  .lede{font-size:17px}
+  .small,.note{font-size:14px}
+  .siteNav{font-size:16px;gap:18px}
+  .siteNav a{min-height:44px;display:inline-flex;align-items:center;padding:0 2px}
+  .cardName{font-size:17px}
+  .cardCat,.heroMeta,.stripItem,.resultLine,.stageTag,.eyebrow{font-size:13px}
+  .price{font-size:16px}
+  .price s{font-size:14px}
+  .cardAdd{font-size:16px;height:48px}
+  .btn{font-size:16px;min-height:46px}
+  .btn--sm{font-size:15px;min-height:44px}
+  .iconBtn,.cartBtn,.drawerClose{width:44px;height:44px;min-width:44px}
+  .chip{font-size:15px}
+  .footCol a{font-size:16px;padding:8px 0;display:inline-block}
+  .footBrand p{font-size:15px}
+  .infoCard p,.infoCard a,.hoursList li,.hoursList b{font-size:16px}
+  .field label{font-size:16px}
+  .field input,.field select,.field textarea{font-size:16px;min-height:46px}
+  .bottom-nav a{font-size:12.5px;min-height:48px}
+  .qty button{width:44px;height:44px}
+  .drawerHead h2{font-size:19px}
+  .sbPrice{font-size:17px}
+  .footBottom{font-size:13px}
+}
+@media (max-width:759px){
+  .siteNav a{min-width:44px;justify-content:center;padding:0 6px}
+  .footBrand p{font-size:16px}
+  .stripItem{font-size:14px}
+  .linkUnder.small{font-size:15px}
+  .cardCat{font-size:13.5px}
+}

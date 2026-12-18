@@ -52,11 +52,7 @@
       { id: 'work',   name: 'لزميل شغل' },
       { id: 'bride',  name: 'للعروسة' }
     ],
-    reviews: [
-      { id: 'r1', product: '', name: 'منة ع.', date: 'نوفمبر ٢٠٢٦', stars: 5, active: true, text: 'البوكيه وصل زي الصورة بالظبط، والكارت كان مكتوب بخط حلو. التوصيل كان قبل الميعاد.' },
-      { id: 'r2', product: 'p2', name: 'أحمد س.', date: 'أكتوبر ٢٠٢٦', stars: 4, active: true, text: 'الورد فتح تاني يوم كمان، وده اللي خلاني أطلب تاني. بس كان نفسي يبقى فيه اختيار أكتر في الورق.' },
-      { id: 'r3', product: '', name: 'سارة م.', date: 'سبتمبر ٢٠٢٦', stars: 5, active: true, text: 'طلبت صندوق الشوكولاتة مع كارت، واتظبط في نفس اليوم ووصل في الميعاد.' }
-    ],
+    reviews: [],
     offers: [
       { id: 'o1', type: 'product',  target: 'p3',  percent: 15, active: true },
       { id: 'o2', type: 'bogo',     target: 'p7',  percent: 0,  active: true },

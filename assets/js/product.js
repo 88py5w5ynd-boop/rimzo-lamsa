@@ -67,13 +67,8 @@
           '<a class="btn btn--ghost" id="waBtn" href="' + L.waLink('مرحبًا، عايز أطلب: ' + p.name + ' — ' + L.money(price), c) + '" target="_blank" rel="noopener">اسأل عنه على واتساب</a>' +
         '</div>' +
         '<div class="trustRow"><span>دفع عند الاستلام</span><span>استبدال لو الورد وصل مش زي الصورة</span><span>تغليف وكارت مجانًا</span></div>' +
-        '<p class="note">الأرقام والصور هنا بيانات مبدئية، وبتتغير من لوحة الإدارة.</p>' +
       '</div>' +
     '</div>' +
-    '<section class="section section--tight"><div class="secHead"><span class="secIndex">تقييمات</span><h2>اللي اشتروه قالوا إيه</h2>' +
-      '<div class="rating" id="pdRating"></div></div>' +
-      '<div class="reviews" id="pdReviews"></div>' +
-      '<p class="note">التقييمات دي نصوص تجريبية للعرض — الأسماء والتواريخ مبدئية، وبتتغير من لوحة الإدارة.</p></section>' +
     '<section class="section section--tight"><div class="secHead secHead--row"><div><span class="eyebrow">من نفس القسم</span>' +
       '<h2>ممكن يعجبك كمان</h2></div><a class="linkUnder small" href="shop.html?cat=' + encodeURIComponent(p.cat) + '">كل ' + L.esc(catN) + '</a></div>' +
       '<div class="grid" id="relGrid"></div></section>';
@@ -88,24 +83,6 @@
     if (window.lamsaToast) window.lamsaToast('اتضاف للسلة');
     if (window.lamsaCart) window.lamsaCart.open();
   });
-
-  /* تقييمات من البيانات */
-  var rvs = L.reviews(p.id, c);
-  var revBox = document.getElementById('pdReviews');
-  var rating = document.getElementById('pdRating');
-  if (rvs.length) {
-    var avg = rvs.reduce(function (a, r) { return a + (Number(r.stars) || 5); }, 0) / rvs.length;
-    if (rating) rating.innerHTML = '<b>' + (Math.round(avg * 10) / 10) + '</b><span class="stars">★★★★★</span><span class="small">من ' + rvs.length + ' تقييم</span>';
-    revBox.innerHTML = rvs.map(function (r) {
-      var st = '';
-      for (var i = 0; i < 5; i++) st += i < r.stars ? '★' : '☆';
-      return '<article class="review"><div class="stars">' + st + '</div><b>' + L.esc(r.name) + '</b>' +
-        '<span class="small">' + L.esc(r.date || '') + '</span><p>' + L.esc(r.text) + '</p></article>';
-    }).join('');
-  } else {
-    var rs = document.getElementById('pdReviews');
-    if (rs && rs.closest('section')) rs.closest('section').hidden = true;
-  }
 
   /* بيانات الهدية من صفحة المنتج */
   [['pdFrom', 'sender'], ['pdRec', 'recipient'], ['pdRecPhone', 'recipientPhone']].forEach(function (pair) {

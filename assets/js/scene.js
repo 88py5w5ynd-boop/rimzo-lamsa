@@ -30,7 +30,7 @@
     var renderer = new THREE.WebGLRenderer({
       canvas: canvas, antialias: !isSmall, alpha: true, powerPreference: 'low-power'
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSmall ? 1.35 : 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSmall ? 1.25 : 1.45));
     renderer.setSize(W, H, false);
 
     var scene = new THREE.Scene();
