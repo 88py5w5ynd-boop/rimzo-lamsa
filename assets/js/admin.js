@@ -319,7 +319,7 @@
     var target = $('oTarget').value;
     var percent = parseInt($('oPercent').value, 10);
     if (!target) { toast('اختار الحاجة اللي عليها العرض', true); return; }
-    if (type !== 'bogo' && (!percent || percent < 1 || percent > 90)) { toast('النسبة من ١ لـ ٩٠', true); return; }
+    if (type !== 'bogo' && (!percent || percent < 1 || percent > 90)) { toast('النسبة من 1 لـ 90', true); return; }
     c.offers.push({ id: uid('o'), type: type, target: target, percent: type === 'bogo' ? 0 : percent, active: true });
     persist(); renderOffers(); $('oPercent').value = '';
     toast('العرض اتضاف');
@@ -352,7 +352,7 @@
     e.preventDefault();
     var cur = $('passNow').value, next = $('passNew').value;
     if (L.hash(cur) !== c.settings.adminHash) { toast('الباسورد الحالي غلط', true); return; }
-    if (next.length < 4) { toast('الباسورد الجديد ٤ حروف على الأقل', true); return; }
+    if (next.length < 4) { toast('الباسورد الجديد 4 حروف على الأقل', true); return; }
     c.settings.adminHash = L.hash(next);
     persist(); $('passNow').value = ''; $('passNew').value = '';
     toast('الباسورد اتغير');

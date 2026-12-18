@@ -43,7 +43,7 @@
         '<div class="qtyRow"><div class="qty"><button type="button" id="qMinus" aria-label="أنقص">−</button>' +
           '<output id="qVal" aria-live="polite">1</output>' +
           '<button type="button" id="qPlus" aria-label="زوّد">+</button></div>' +
-          '<span class="small">أقصى كمية ٩٩</span></div>' +
+          '<span class="small">أقصى كمية 99</span></div>' +
         '<div class="pdActions">' +
           '<button type="button" class="btn" id="addBtn">ضيفه لسلة الطلب</button>' +
           '<a class="btn btn--ghost" id="waBtn" href="' + L.waLink('مرحبًا، عايز أطلب: ' + p.name + ' — ' + L.money(price), c) + '" target="_blank" rel="noopener">اسأل عنه على واتساب</a>' +
