@@ -1,3 +1,5 @@
+window.SITE_CFG = { key: 'lamsa.data.v2', mode: 'cart', addLabel: 'أضف للسلة', cartLabel: 'السلة', orderLabel: 'أكد الطلب على واتساب', allLabel: 'الكل' };
+
 /* بيانات لمسة — النسخة اللي بتظهر لو السحابة مش متاحة */
 window.SITE_DATA = {
  "version": 1,

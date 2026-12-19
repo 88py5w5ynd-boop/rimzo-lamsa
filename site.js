@@ -85,13 +85,25 @@
       '<div class="prow"><span class="pprice">' + old + price + '</span>' +
       '<button class="padd" type="button" data-add="' + esc(it.id) + '">' + esc(it.cta || ADD) + '</button></div></div></article>';
   }
+  function priceHTML(it) {
+    if (it.price === null || it.price === undefined || it.price === '') return esc(it.priceNote || '');
+    return money(it.price) + ' <small>' + (it.unit || (D.settings && D.settings.cur) || 'ج.م') + '</small>';
+  }
+  function menuHTML(it) {
+    var note = it.badge ? '<i class="mtag">' + esc(it.badge) + '</i>' : '';
+    return '<div class="mrow reveal" data-pid="' + esc(it.id) + '">' +
+      '<div class="mtext"><b class="pname">' + esc(it.name) + note + '</b>' +
+      (it.meta ? '<span class="pmeta">' + nl2br(it.meta) + '</span>' : '') + '</div>' +
+      '<span class="mlead"></span><span class="mprice">' + priceHTML(it) + '</span></div>';
+  }
   function renderGrids(filter) {
     Array.prototype.forEach.call(document.querySelectorAll('[data-grid]'), function (g) {
       var cat = g.getAttribute('data-cat') || filter || 'all';
       var lim = Number(g.getAttribute('data-limit') || 0);
       var list = items().filter(function (i) { return cat === 'all' || !cat || i.cat === cat; });
       if (lim) list = list.slice(0, lim);
-      g.innerHTML = list.length ? list.map(cardHTML).join('') : '<p class="gempty">' + esc(CFG.emptyText || 'مفيش حاجة هنا دلوقتي.') + '</p>';
+      var fn = CFG.gridStyle === 'menu' ? menuHTML : cardHTML;
+      g.innerHTML = list.length ? list.map(fn).join('') : '<p class="gempty">' + esc(CFG.emptyText || 'مفيش حاجة هنا دلوقتي.') + '</p>';
       revealScan(g);
     });
   }
@@ -432,6 +444,39 @@
     });
   }
 
+
+  /* ---------- حجز ترابيزة ---------- */
+  function mountReserve() {
+    var f = document.querySelector('[data-reserve]');
+    if (!f) return;
+    var s = D.settings || {};
+    var t = f.querySelector('[name="date"]');
+    if (t && !t.value) t.min = new Date().toISOString().slice(0, 10);
+    var sel = f.querySelector('[name="time"]');
+    if (sel && !sel.options.length) {
+      var slots = String(s.slots || '13:00,14:00,15:00,19:00,20:00,21:00,22:00').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+      sel.innerHTML = '<option value="">اختار الوقت</option>' + slots.map(function (x) { return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join('');
+    }
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var g = function (n) { var el = f.querySelector('[name="' + n + '"]'); return el ? String(el.value || '').trim() : ''; };
+      var err = f.querySelector('.errline');
+      var name = g('name'), phone = g('phone').replace(/\D/g, ''), date = g('date'), time = g('time'), guests = g('guests');
+      if (name.length < 2) { if (err) err.textContent = 'اكتب اسمك.'; return; }
+      if (phone.length < 10) { if (err) err.textContent = 'اكتب رقم موبايل صح.'; return; }
+      if (!date) { if (err) err.textContent = 'اختار اليوم.'; return; }
+      if (!time) { if (err) err.textContent = 'اختار الوقت.'; return; }
+      if (err) err.textContent = '';
+      var lines = ['حجز ترابيزة — ' + (s.name || ''), 'الاسم: ' + name, 'الموبايل: ' + phone,
+        'اليوم: ' + date, 'الوقت: ' + time, 'عدد الأفراد: ' + (guests || '2')];
+      if (g('notes')) lines.push('ملاحظات: ' + g('notes'));
+      var url = 'https://wa.me/' + String(s.whatsapp || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(lines.join('\n'));
+      var w = window.open(url, '_blank');
+      var ok = f.querySelector('.sent'); if (ok) ok.classList.add('on');
+      if (!w) location.href = url;
+    };
+  }
+
   function apply() {
     applyTexts();
     renderFilters();
@@ -445,6 +490,7 @@
     mountBooking();
     mountStay();
     mountInquiry();
+    mountReserve();
     document.documentElement.classList.add('js-ready');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
