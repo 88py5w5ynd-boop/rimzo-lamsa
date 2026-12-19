@@ -1,109 +1,79 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>المتجر — لمسة ورد وهدايا</title>
-  <meta name="description" content="كل بوكيهات الورد والشوكولاتة والهدايا الصغيرة في محل لمسة، الدقي — الجيزة.">
-  <meta name="theme-color" content="#FBF7EF">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%232C4534'/%3E%3Cpath d='M20 9c3.2 2.6 5 4.7 5 7.2a5 5 0 0 1-10 0C15 13.7 16.8 11.6 20 9z' fill='%23E4B7BC'/%3E%3Cpath d='M20 20v11' stroke='%23C9A56A' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/main.css?v=15">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-t="t.shop.1">كل الحاجات — لمسة</title>
+<meta name="description" content="كل الورد والهدايا والشوكولاتة في محل لمسة، سموحة الإسكندرية.">
+<meta name="theme-color" content="#FDF9F6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23C2606A'/%3E%3Ccircle cx='16' cy='12' r='3' fill='%23FFF'/%3E%3Ccircle cx='11' cy='18' r='3' fill='%23FFF' opacity='.85'/%3E%3Ccircle cx='21' cy='18' r='3' fill='%23FFF' opacity='.85'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip" href="#main">تخطى للمحتوى</a>
-  <header class="siteHead">
-    <div class="headInner">
-      <a class="brand" href="index.html" aria-label="لمسة — الرئيسية">
-        <svg class="brandMark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-        <path d="M20 5.5c3.4 2.7 5.4 5 5.4 7.7a5.4 5.4 0 0 1-10.8 0c0-2.7 2-5 5.4-7.7z"/>
-        <path d="M20 19.5V35" stroke-linecap="round"/>
-        <path d="M20 27.5c-4.2-.3-6.9-2.5-7.7-5.7 4.2-.3 6.9 1.9 7.7 5.7z" fill="currentColor" stroke="none" opacity=".65"/>
-        <path d="M20 32.5c4.2-.3 6.9-2.5 7.7-5.7-4.2-.3-6.9 1.9-7.7 5.7z" fill="currentColor" stroke="none" opacity=".65"/>
-      </svg>
-        <span class="brandText"><b>لمسة</b><i>ورد وهدايا</i></span>
-      </a>
-      <button class="cartBtn" type="button" data-cart-open aria-label="سلة الطلب">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-        <path d="M6.4 8h11.2l-1.05 11.1a2 2 0 0 1-2 1.8H9.45a2 2 0 0 1-2-1.8L6.4 8z"/>
-        <path d="M9.6 8a2.4 2.4 0 0 1 4.8 0"/>
-      </svg>
-        <span data-cart-count>0</span>
-      </button>
-      <nav class="siteNav" aria-label="التنقل الرئيسي">
-        <a href="index.html">الرئيسية</a>
-        <a href="shop.html" aria-current="page">المتجر</a>
-        <a href="about.html">عن المحل</a>
-        <a href="contact.html">تواصل</a>
-      </nav>
+<div class="tbar">
+  <div class="wrap tbar-in">
+    <span data-t="t.tbar.1">توصيل نفس اليوم لو طلبت قبل ٣ العصر</span>
+    <a href="tel:+201011223344" dir="ltr" data-f="phone">0101 122 3344</a>
+  </div>
+</div>
+<header class="hdr" data-hdr>
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="bname" data-brand>لمسة</span></a>
+    <nav class="nav" data-nav>
+      <a href="index.html#flowers" data-t="t.nav.1">الورد</a>
+      <a href="index.html#gifts" data-t="t.nav.2">الهدايا</a>
+      <a href="index.html#occasions" data-t="t.nav.3">المناسبات</a>
+      <a href="index.html#how" data-t="t.nav.4">إزاي بنجهز</a>
+      <a href="index.html#faq" data-t="t.nav.5">أسئلة</a>
+      <a class="nav-shop" href="shop.html" data-t="t.nav.6">كل الحاجات</a>
+    </nav>
+    <div class="hdr-act">
+      <a class="btn btn-solid btn-sm" href="index.html#contact" data-t="t.hdr.1">اطلب بوكيه</a>
+      <button class="burger" type="button" data-nav-toggle aria-label="القائمة" aria-expanded="false"><i></i><i></i><i></i></button>
     </div>
-  </header>
-
-<main id="main">
-    <section class="section section--tight">
-      <div class="wrap">
-        <div class="secHead">
-          <span class="eyebrow">المتجر</span>
-          <h1 class="h-section" id="shopTitle">كل اللي عندنا</h1>
-          <p class="lede">اختار من البوكيهات والشوكولاتة والهدايا الصغيرة. كل حاجة بتتلفّ في المحل، وتقدر تبعتها كهدية بكارت مكتوب بإيدينا.</p>
-        </div>
-        <div class="filters" id="filters" aria-label="فلتر الأقسام"></div>
-        <p class="resultLine" id="resultLine"></p>
-        <div class="grid" id="shopGrid"></div>
-        <p class="note" style="margin-top:20px">مش لاقي اللي بتدور عليه؟ <a class="linkUnder" href="contact.html">اطلب حاجة مخصوص</a> وإحنا نجهزهالك.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="siteFoot">
-    <div class="wrap">
-      <div class="footGrid">
-        <div class="footBrand">
-          <b>لمسة — ورد وهدايا</b>
-          <p>بوكيهات ورد طازة، شوكولاتة وهدايا صغيرة، من الدقي في الجيزة. بنلفّها بإيدينا، ونكتب كارت الإهداء بالرسالة اللي تبعتها.</p>
-        </div>
-        <div class="footCol">
-          <h4>المتجر</h4>
-          <a href="shop.html">كل المنتجات</a>
-          <a href="shop.html?cat=bouquets">بوكيهات ورد</a>
-          <a href="shop.html?cat=choco">شوكولاتة</a>
-          <a href="shop.html?cat=gifts">هدايا صغيرة</a>
-          <a href="shop.html?cat=dried">ورد مجفف</a>
-        </div>
-        <div class="footCol">
-          <h4>المحل</h4>
-          <a href="about.html">عن لمسة</a>
-          <a href="contact.html">تواصل معانا</a>
-          <a href="contact.html#delivery">التوصيل والمواعيد</a>
-        </div>
-        <div class="footCol">
-          <h4>كلّمنا</h4>
-          <a href="tel:+201000000000" dir="ltr">0100 0000 0000</a>
-          <a href="https://wa.me/201000000000" target="_blank" rel="noopener">واتساب</a>
-        </div>
-      </div>
-      <div class="footBottom">
-        <span>© 2026 لمسة. كل الحقوق محفوظة.</span>
-        <span class="footLine">شارع التحرير، الدقي · السبت للخميس من 10 الصبح لـ 10 بالليل، والجمعة من 2 العصر</span>
-        <span class="credit">تصميم وتطوير · رمزو</span>
-      </div>
+  </div>
+</header>
+<main>
+<section class="pagehead">
+  <div class="wrap">
+    <p class="eyebrow reveal"><a href="index.html" data-t="t.nav.1">الورد</a></p>
+    <h1 class="reveal" data-d="1" data-t="t.shop.1">كل الحاجات</h1>
+    <p class="lede reveal" data-d="2" data-t="t.shop.2">الورد والهدايا والشوكولاتة في مكان واحد. اللي مش موجود، بنجيبه بالطلب.</p>
+  </div>
+</section>
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="filters reveal" data-filters></div>
+    <div class="grid" data-grid></div>
+    <div class="ship-note reveal">
+      <b data-t="t.shop.4">التوصيل</b>
+      <p data-t="t.shop.3">الورد داخل الإسكندرية بس. الهدايا بتوصل لكل المحافظات والدفع عند الاستلام.</p>
     </div>
-  </footer>
-
-  <div class="overlay" id="overlay" data-cart-close></div>
-  <aside class="drawer" id="cartDrawer" aria-hidden="true" aria-label="سلة الطلب">
-    <div class="drawerHead">
-      <h2>سلة الطلب</h2>
-      <button class="drawerClose" type="button" data-cart-close aria-label="اقفل السلة">✕</button>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="bname" data-brand>لمسة</span></div>
+      <p data-t="t.foot.1">ورد وهدايا — سموحة، الإسكندرية.</p>
     </div>
-    <div class="drawerBody" id="cartBody"></div>
-    <div class="drawerFoot" id="cartFoot"></div>
-  </aside>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="assets/js/cloud.js?v=4"></script>
-<script src="assets/js/store.js?v=16"></script>
-  <script src="assets/js/chrome.js?v=15"></script>
-  <script src="assets/js/shop.js?v=15"></script>
+    <div class="foot-links">
+      <a href="index.html" data-t="t.nav.1">الورد</a>
+      <a href="index.html#occasions" data-t="t.nav.3">المناسبات</a>
+      <a href="index.html#faq" data-t="t.nav.5">أسئلة</a>
+      <a href="admin.html" data-t="t.foot.2">لوحة الإدارة</a>
+    </div>
+    <div class="foot-meta">
+      <a href="tel:+201011223344" dir="ltr" data-f="phone">0101 122 3344</a>
+      <span data-t="t.foot.3">© 2026 لمسة</span>
+    </div>
+  </div>
+</footer>
+<script src="cloud.js?v=1"></script>
+<script src="data.js?v=1"></script>
+<script src="site.js?v=1"></script>
 </body>
 </html>

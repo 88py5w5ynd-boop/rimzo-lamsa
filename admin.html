@@ -1,217 +1,127 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>لوحة الإدارة — لمسة</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%232C4534'/%3E%3Cpath d='M20 9c3.2 2.6 5 4.7 5 7.2a5 5 0 0 1-10 0C15 13.7 16.8 11.6 20 9z' fill='%23E4B7BC'/%3E%3Cpath d='M20 20v11' stroke='%23C9A56A' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/main.css?v=15">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2A211D">
+<title>لوحة الإدارة — لمسة</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314110E'/%3E%3Cpath d='M9 22V10h4l3 6 3-6h4v12h-3.2v-7l-2.6 5h-2.4l-2.6-5v7z' fill='%23F6F2EA'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#FDF9F6;color:#2A211D;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px}
+.top{background:#2A211D;color:#FFFFFF;padding:14px 0 0;position:sticky;top:0;z-index:40}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px}
+.top-row b{font-size:1rem}
+.icon{background:none;border:1px solid #4a453d;color:#FFFFFF;border-radius:10px;width:36px;height:36px;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;background:#F7EDE9;color:#7C6B62;border:0;border-radius:999px;padding:8px 14px;font-size:.86rem;font-weight:700;cursor:pointer;font-family:inherit}
+.tabs button.on{background:#FFFFFF;color:#2A211D}
+main{padding:18px 0 90px}
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-card{background:#fff;border:1px solid #E2DCCF;border-radius:20px;padding:26px 22px;max-width:380px;width:100%;box-shadow:0 10px 40px rgba(20,17,14,.08)}
+.gate-mark{width:46px;height:46px;border-radius:14px;background:#2A211D;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;margin-bottom:14px}
+.gate-card h1{margin:0 0 4px;font-size:1.35rem}
+.gate-card .sub{margin:0 0 18px;color:#6b6459;font-size:.9rem}
+label{display:block;font-size:.82rem;font-weight:700;color:#4a453d;margin:12px 0 6px}
+input[type=text],input[type=password],input[type=number],input[type=search],textarea,select{width:100%;padding:11px 12px;border:1px solid #D9D3C6;border-radius:12px;background:#fff;font:inherit;font-size:.95rem;color:#2A211D}
+textarea{resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid #2A211D;outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#2A211D;color:#FFFFFF;border:1px solid #2A211D;border-radius:12px;padding:11px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;text-decoration:none}
+.btn--block{width:100%}
+.btn--sm{padding:7px 12px;font-size:.82rem;border-radius:10px}
+.btn--ghost{background:transparent;color:#2A211D}
+.btn--danger{background:#B23A2E;border-color:#B23A2E;color:#fff}
+.btn[disabled]{opacity:.5}
+.err{color:#B23A2E;font-size:.85rem;min-height:1.3em;margin:8px 0 0}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.muted{color:#6b6459;font-size:.85rem}
+.card{background:#fff;border:1px solid #E2DCCF;border-radius:16px;padding:16px;margin-bottom:14px}
+.h3{font-size:1rem;margin:0 0 10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.row-item{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#fff;border:1px solid #E2DCCF;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.row-main b{display:block;font-size:.95rem}
+.row-meta{color:#6b6459;font-size:.82rem;margin-top:2px}
+.row-acts{display:flex;gap:6px;flex-shrink:0}
+.empty{color:#6b6459;font-size:.9rem;padding:16px;text-align:center;background:#fff;border:1px dashed #D9D3C6;border-radius:14px}
+.chk{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;margin-top:14px}
+.chk input{width:20px;height:20px}
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(20,17,14,.5);display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:700px){.sheet{align-items:center}}
+.sheet-in{background:#FDF9F6;width:100%;max-width:520px;max-height:92vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:700px){.sheet-in{border-radius:20px}}
+.sheet-hd{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #E2DCCF;background:#fff}
+.sheet-bd{padding:16px;overflow-y:auto}
+.sheet-ft{padding:12px 16px;border-top:1px solid #E2DCCF;background:#fff}
+.imgRow{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.imgRow img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1px solid #E2DCCF}
+.imgActs{flex:1 1 180px;display:flex;flex-direction:column;gap:8px}
+.imgcard{background:#fff;border:1px solid #E2DCCF;border-radius:14px;overflow:hidden;margin-bottom:12px}
+.imgcard img{width:100%;height:150px;object-fit:cover;display:block}
+.imgcard-b{display:flex;gap:8px;align-items:center;padding:10px;flex-wrap:wrap}
+.imgcard-b input{flex:1 1 140px}
+.savebar{position:sticky;bottom:0;padding:10px 0;background:linear-gradient(to top,#FDF9F6 60%,rgba(244,241,234,0))}
+.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,140%);background:#2A211D;color:#FFFFFF;padding:10px 18px;border-radius:999px;font-size:.86rem;font-weight:700;z-index:80;transition:transform .25s}
+.toast.on{transform:translate(-50%,0)}
+.toast.bad{background:#B23A2E}
+.pub{position:fixed;top:12px;left:50%;transform:translate(-50%,-160%);background:#C2606A;color:#fff;padding:8px 16px;border-radius:999px;font-size:.82rem;font-weight:700;z-index:90;transition:transform .25s}
+.pub.on{transform:translate(-50%,0)}
+.pub.bad{background:#B23A2E}
+[hidden]{display:none !important}
+</style>
 </head>
-<body class="adminBody">
+<body>
 
-  <header class="adminTop">
+<section class="gate" id="gate" hidden>
+  <div class="gate-card">
+    <div class="gate-mark">ل</div>
+    <h1>لوحة الإدارة</h1>
+    <p class="sub">اكتب كلمة السر عشان تعدّل كل حاجة في الموقع.</p>
+    <form id="gateForm" novalidate>
+      <label for="pw">كلمة السر</label>
+      <input id="pw" type="password" autocomplete="current-password" placeholder="••••••••">
+      <p class="err" id="gateErr"></p>
+      <button class="btn btn--block" type="submit" id="gateBtn">دخول</button>
+    </form>
+    <p class="muted" style="margin-top:14px"><a href="index.html">رجوع للموقع</a></p>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <div class="top">
     <div class="wrap">
-      <div style="display:flex;align-items:center;gap:12px">
-        <b>لمسة — لوحة الإدارة</b>
-      </div>
-      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-        <a class="small" href="index.html" style="color:#E9E1CF;border-bottom:1px solid #6C7F63">عرض الموقع</a>
-        <button class="btn btn--sm btn--ghost" id="logoutBtn" type="button" hidden style="color:#F2EDE1;border-color:#6C7F63">خروج</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <!-- login -->
-    <div id="loginView" hidden>
-      <div class="loginBox">
-        <span class="eyebrow">لوحة الإدارة</span>
-        <h1 style="margin-top:8px">ادخل بكلمة السر</h1>
-        <p class="small" style="margin-bottom:16px">الصفحة دي لصاحب المحل بس. البيانات بتتحفظ على الجهاز اللي بتفتح منه.</p>
-        <form id="loginForm">
-          <div class="field">
-            <label for="loginPass">كلمة السر</label>
-            <input id="loginPass" type="password" autocomplete="current-password" required>
-          </div>
-          <p class="small" id="loginErr" style="color:var(--danger);min-height:1.4em"></p>
-          <button class="btn btn--block" type="submit">دخول</button>
-        </form>
-        <p class="adminNote" style="margin-top:16px">أول مرة؟ كلمة السر الافتراضية <b>lamsa2026</b> — غيّرها من تبويب «الإعدادات».</p>
-      </div>
-    </div>
-
-    <!-- app -->
-    <div id="adminView" hidden>
-      <div class="adminTabs" role="tablist" aria-label="أقسام اللوحة">
-        <button type="button" role="tab" data-panel="tab-products" aria-selected="true">المنتجات</button>
-        <button type="button" role="tab" data-panel="tab-categories" aria-selected="false">الأقسام</button>
-        <button type="button" role="tab" data-panel="tab-offers" aria-selected="false">العروض</button>
-        <button type="button" role="tab" data-panel="tab-settings" aria-selected="false">الإعدادات</button>
-        <button type="button" role="tab" data-panel="tab-data" aria-selected="false">البيانات</button>
-      </div>
-
-      <section class="panel" id="tab-products">
-        <h2 id="pFormTitle">منتج جديد</h2>
-        <span class="small">الاسم والسعر مطلوبين. الصورة بتتصغّر أوتوماتيك لو رفعتها من الموبايل.</span>
-        <form id="pForm">
-          <div class="rowForm">
-            <div class="field">
-              <label for="pName">اسم المنتج</label>
-              <input id="pName" type="text" required placeholder="مثال: بوكيه «بداية»">
-            </div>
-            <div class="field">
-              <label for="pPrice">السعر (ج.م)</label>
-              <input id="pPrice" type="number" min="0" step="5" required placeholder="450">
-            </div>
-            <div class="field">
-              <label for="pCat">القسم</label>
-              <select id="pCat"></select>
-            </div>
-            <div class="field">
-              <label for="pOrder">الترتيب جوه القسم</label>
-              <input id="pOrder" type="number" min="1" step="1" placeholder="تلقائي">
-            </div>
-            <div class="field full">
-              <label for="pDesc">الوصف</label>
-              <textarea id="pDesc" placeholder="سطرين عن المنتج: الحجم، الورد المستخدم، إمتى ينفع."></textarea>
-            </div>
-            <div class="field full">
-              <label for="pImg">صورة المنتج</label>
-              <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
-                <label class="btn btn--ghost btn--sm" style="cursor:pointer;margin:0">ارفع صورة من الموبايل<input id="pImg" type="file" accept="image/*" style="display:none"></label>
-                <img id="imgPreview" class="imgPreview" alt="" hidden>
-              </div>
-              <span class="adminNote">لو مرفعتش صورة، بنحط صورة ورد مبدئية.</span>
-            </div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
-            <button class="btn" type="submit" id="pSubmit">ضيف المنتج</button>
-            <button class="btn btn--ghost" type="button" id="pCancel" hidden>إلغاء التعديل</button>
-          </div>
-        </form>
-        <hr class="rule" style="margin:18px 0 6px">
-        <div id="productList" class="adminList"></div>
-      </section>
-
-      <section class="panel" id="tab-categories" hidden>
-        <h2>الأقسام</h2>
-        <span class="small">الترتيب هنا هو ترتيب ظهور الأقسام في الموقع.</span>
-        <form id="catForm" style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
-          <div class="field" style="flex:1 1 200px;margin:0">
-            <label for="catName">قسم جديد</label>
-            <input id="catName" type="text" placeholder="مثال: بالونات">
-          </div>
-          <button class="btn" type="submit">ضيف القسم</button>
-        </form>
-        <div id="catList" class="adminList"></div>
-      </section>
-
-      <section class="panel" id="tab-offers" hidden>
-        <h2>العروض</h2>
-        <span class="small">3 أنواع: خصم على منتج، خصم على قسم كامل، أو اشتري ٢ والتالت هدية.</span>
-        <form id="offerForm">
-          <div class="rowForm">
-            <div class="field">
-              <label for="oType">نوع العرض</label>
-              <select id="oType">
-                <option value="product">خصم على منتج</option>
-                <option value="category">خصم على قسم</option>
-                <option value="bogo">اشتري ٢ والتالت هدية</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="oTarget">الحاجة اللي عليها العرض</label>
-              <select id="oTarget"></select>
-            </div>
-            <div class="field">
-              <label for="oPercent">نسبة الخصم ٪</label>
-              <input id="oPercent" type="number" min="1" max="90" step="1" placeholder="15">
-            </div>
-          </div>
-          <button class="btn" type="submit" style="margin-top:6px">ضيف العرض</button>
-        </form>
-        <hr class="rule" style="margin:18px 0 6px">
-        <div id="offerList"></div>
-      </section>
-
-      <section class="panel" id="tab-settings" hidden>
-        <h2>بيانات المحل</h2>
-        <span class="small">الأرقام هنا هي اللي بتظهر في الفوتر وصفحة التواصل، ورقم الواتساب اللي بيتبعت عليه الطلب.</span>
-        <form id="settingsForm">
-          <div class="rowForm">
-            <div class="field">
-              <label for="sName">اسم المحل</label>
-              <input id="sName" type="text">
-            </div>
-            <div class="field">
-              <label for="sTag">السطر اللي تحت الاسم</label>
-              <input id="sTag" type="text">
-            </div>
-            <div class="field">
-              <label for="sPhone">رقم الموبايل (زي ما يظهر)</label>
-              <input id="sPhone" type="text" dir="ltr">
-            </div>
-            <div class="field">
-              <label for="sWa">رقم الواتساب (بكود الدولة، أرقام بس)</label>
-              <input id="sWa" type="text" dir="ltr" inputmode="numeric" placeholder="201000000000">
-            </div>
-            <div class="field">
-              <label for="sAddress">العنوان</label>
-              <input id="sAddress" type="text">
-            </div>
-            <div class="field">
-              <label for="sCity">المدينة</label>
-              <input id="sCity" type="text">
-            </div>
-            <div class="field full">
-              <label for="sDelivery">سطر التوصيل</label>
-              <textarea id="sDelivery"></textarea>
-            </div>
-          </div>
-          <button class="btn" type="submit">حفظ الإعدادات</button>
-        </form>
-
-        <hr class="rule" style="margin:22px 0 14px">
-        <h2 style="font-size:1.05rem">كلمة سر اللوحة</h2>
-        <span class="small">4 حروف على الأقل. اللوحة دي حماية بسيطة، مش خزنة.</span>
-        <form id="passForm">
-          <div class="rowForm">
-            <div class="field">
-              <label for="passNow">كلمة السر الحالية</label>
-              <input id="passNow" type="password" autocomplete="current-password">
-            </div>
-            <div class="field">
-              <label for="passNew">كلمة السر الجديدة</label>
-              <input id="passNew" type="password" autocomplete="new-password">
-            </div>
-          </div>
-          <button class="btn btn--ghost" type="submit" style="margin-top:6px">غيّر كلمة السر</button>
-        </form>
-      </section>
-
-      <section class="panel" id="tab-data" hidden>
-        <h2>النسخ الاحتياطي</h2>
-        <span class="small">كل حاجة محفوظة على الجهاز ده. نزّل نسخة كل فترة، ولو غيّرت الموبايل استوردها هنا.</span>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
-          <button class="btn" type="button" id="exportBtn">نزّل نسخة JSON</button>
-          <label class="btn btn--ghost" style="cursor:pointer">
-            استورد نسخة
-            <input id="importFile" type="file" accept="application/json,.json" style="display:none">
-          </label>
-          <button class="btn btn--ghost" type="button" id="resetBtn" style="border-color:var(--danger);color:var(--danger)">رجوع للبيانات الأصلية</button>
+      <div class="top-row">
+        <b>لمسة · الإدارة</b>
+        <div style="display:flex;gap:8px">
+          <a class="icon" href="index.html" target="_blank" rel="noopener" title="افتح الموقع">↗</a>
+          <button class="icon" id="logout" type="button" title="خروج">⎋</button>
         </div>
-        <p class="adminNote">المساحة المستخدمة: <b id="storageUse">—</b></p>
-        <p class="adminNote">«رجوع للبيانات الأصلية» بيمسح كل تعديلاتك (منتجات، أقسام، عروض، إعدادات) ويرجّع المنتجات اللي جهزناها.</p>
-      </section>
+      </div>
+      <nav class="tabs" id="tabs"></nav>
     </div>
-  </main>
+  </div>
+  <main><div class="wrap" id="view"></div></main>
+</div>
 
-  <div class="toast" id="aToast" role="status" aria-live="polite"></div>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-in">
+    <div class="sheet-hd"><b id="fTitle">تعديل</b><button class="icon" id="fCancel" type="button">✕</button></div>
+    <div class="sheet-bd" id="fBody"></div>
+    <div class="sheet-ft"><button class="btn btn--block" id="fSave" type="button">حفظ</button></div>
+  </div>
+</div>
 
-  <script src="assets/js/cloud.js?v=4"></script>
-<script src="assets/js/store.js?v=16"></script>
-  <script src="assets/js/admin.js?v=15"></script>
+<div class="toast" id="toast"></div>
+<div class="pub" id="pub"></div>
+
+<script src="cloud.js?v=3"></script>
+<script src="data.js?v=3"></script>
+<script src="admin.js?v=3"></script>
 </body>
 </html>
