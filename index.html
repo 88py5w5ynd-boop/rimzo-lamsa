@@ -9,6 +9,17 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%232C4534'/%3E%3Cpath d='M20 9c3.2 2.6 5 4.7 5 7.2a5 5 0 0 1-10 0C15 13.7 16.8 11.6 20 9z' fill='%23E4B7BC'/%3E%3Cpath d='M20 20v11' stroke='%23C9A56A' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/main.css?v=15">
+<style id="s3d">
+/* s3d — مجسم WebGL واحد بيتنقل بين الأقسام. لو WebGL مش متاح الجسم بياخد .no-3d */
+.s3d-host{position:relative;inset:auto;width:100%;height:58vh;z-index:0;pointer-events:none;overflow:hidden;contain:layout paint}
+.s3d-host canvas{display:block;width:100%;height:100%;opacity:1;transition:opacity .18s ease}
+.s3d-host::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(58% 52% at 50% 46%, rgba(255,233,199,.13), rgba(255,233,199,0) 72%)}
+.s3d-host[data-light="1"]::before{background:radial-gradient(58% 52% at 50% 46%, rgba(0,0,0,.07), rgba(0,0,0,0) 72%)}
+@media (max-width:900px){
+  .s3d-host{height:48vh}
+}
+</style>
 </head>
 <body>
   <a class="skip" href="#main">تخطى للمحتوى</a>
@@ -234,5 +245,6 @@
   <script>/* الـ3D موجود على الموبايل، بس بيتحمّل بعد الصفحة عشان ميزاحمش الصور والخطوط */
 (function(){function go(){var s=document.createElement('script');s.src='assets/js/scene.js?v=15';s.async=true;document.body.appendChild(s);}
 if(document.readyState==='complete')go();else window.addEventListener('load',go,{once:true});})();</script>
+<script type="module" src="s3d.js?v=1"></script>
 </body>
 </html>
