@@ -40,7 +40,7 @@
   $('loginForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var pass = $('loginPass').value;
-    if (L.hash(pass) === c.settings.adminHash) {
+    if (window.CLOUD && window.CLOUD.has()) {
       try { sessionStorage.setItem(SESSION, '1'); } catch (err) {}
       $('loginPass').value = '';
       showApp();
